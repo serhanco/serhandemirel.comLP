@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Compress PDF – Free, Private, In-Browser | Serhan Demirel</title>
+    <meta name="description" content="Reduce PDF file size for free. Compression runs entirely in your browser, so your files never leave your device. Choose a quality level and see the size before and after.">
+    <meta name="author" content="Serhan Demirel">
+    <meta name="theme-color" content="#050505">
+    <link rel="canonical" href="https://serhandemirel.com/tools/pdf-compressor/">
+
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+    <link rel="manifest" href="/site.webmanifest">
+    <link rel="shortcut icon" href="/favicon.ico">
+
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://serhandemirel.com/tools/pdf-compressor/">
+    <meta property="og:title" content="Compress PDF – Free, Private, In-Browser">
+    <meta property="og:description" content="Shrink PDF files without uploading them anywhere. Everything happens on your device.">
+    <meta property="og:image" content="https://serhandemirel.com/img/SD-logo-300px.webp">
+    <meta property="twitter:card" content="summary_large_image">
+    <meta property="twitter:title" content="Compress PDF – Free, Private, In-Browser">
+    <meta property="twitter:description" content="Shrink PDF files without uploading them anywhere. Everything happens on your device.">
+    <meta property="twitter:image" content="https://serhandemirel.com/img/SD-logo-300px.webp">
+
+    <!-- Google Tag Manager (loaded on first interaction, or ~3s after page load) -->
+    <script>
+    (function(w,d,s,l,i){
+        w[l]=w[l]||[];
+        var started=false;
+        function load(){
+            if(started)return;started=true;
+            w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});
+            var f=d.getElementsByTagName(s)[0],j=d.createElement(s);
+            j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+(l!='dataLayer'?'&l='+l:'');
+            f.parentNode.insertBefore(j,f);
+        }
+        ['scroll','pointerdown','keydown','touchstart'].forEach(function(ev){
+            w.addEventListener(ev,load,{once:true,passive:true});
+        });
+        w.addEventListener('load',function(){setTimeout(load,3000);});
+    })(window,document,'script','dataLayer','GTM-5JJSC7D5');
+    </script>
+
+    <link rel="preload" href="/assets/fonts/inter/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="/assets/css/main.css?v=3">
+
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": "PDF Compressor",
+        "url": "https://serhandemirel.com/tools/pdf-compressor/",
+        "applicationCategory": "UtilitiesApplication",
+        "operatingSystem": "Any (web browser)",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+        "author": { "@type": "Person", "name": "Serhan Demirel", "url": "https://serhandemirel.com" }
+    }
+    </script>
+
+    <style>
+        body { font-family: 'Inter', sans-serif; background-color: #050505; color: #fff; -webkit-font-smoothing: antialiased; }
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #050505; }
+        ::-webkit-scrollbar-thumb { background: #222; border-radius: 4px; }
+        .glass { background: rgba(255,255,255,0.03); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); border: 1px solid rgba(255,255,255,0.05); }
+        .dropzone.is-over { border-color: rgba(232,121,249,0.8); background: rgba(232,121,249,0.06); }
+        .level input:checked + .level-card { border-color: rgba(232,121,249,0.7); background: rgba(255,255,255,0.08); }
+        .level input:focus-visible + .level-card { outline: 2px solid #e879f9; outline-offset: 2px; }
+        .level input:checked + .level-card .level-dot { background: #e879f9; box-shadow: 0 0 0 3px rgba(232,121,249,0.25); border-color: transparent; }
+    </style>
+</head>
+<body class="selection:bg-fuchsia-500 selection:text-white min-h-screen flex flex-col bg-[#050505] overflow-x-hidden">
+
+    <nav class="fixed top-6 left-1/2 -translate-x-1/2 z-[110] w-[90%] max-w-4xl rounded-full bg-white/5 backdrop-blur-xl border border-white/10 px-6 py-4 flex justify-between items-center">
+        <a href="/" class="text-xl font-extrabold tracking-tighter text-white" aria-label="Serhan Demirel – home">SD.</a>
+        <div class="flex items-center gap-5 md:gap-8 text-sm font-medium text-gray-300">
+            <a href="/tools/" class="hover:text-white transition-colors">Tools</a>
+            <a href="/#contact" class="px-5 py-2 rounded-full bg-white text-black font-semibold hover:bg-gray-200 transition-colors">Contact</a>
+        </div>
+    </nav>
+
+    <main class="relative flex-1 overflow-x-clip pt-36 md:pt-44 pb-24 px-6">
+        <div class="absolute top-[-10%] left-[-20%] md:left-[-10%] w-[400px] md:w-[50vw] h-[400px] md:h-[50vw] rounded-full bg-purple-900/30 blur-[100px] md:blur-[150px] pointer-events-none"></div>
+        <div class="absolute top-[30%] right-[-20%] md:right-[-10%] w-[350px] md:w-[35vw] h-[350px] md:h-[35vw] rounded-full bg-fuchsia-900/20 blur-[100px] md:blur-[120px] pointer-events-none"></div>
+
+        <div class="relative z-10 max-w-3xl mx-auto">
+            <div class="text-center mb-10 md:mb-12">
+                <a href="/tools/" class="text-sm font-bold tracking-[0.2em] uppercase text-purple-400 hover:text-purple-300 transition-colors">Tools</a>
+                <h1 class="text-4xl md:text-6xl font-black tracking-tight mt-4 mb-4 text-white">Compress PDF</h1>
+                <p class="text-base md:text-lg text-gray-400 max-w-xl mx-auto">Reduce file size while keeping the best quality possible. Text stays sharp and selectable.</p>
+                <div class="inline-flex items-center gap-2 mt-6 px-3 py-1.5 rounded-full border border-emerald-400/20 bg-emerald-400/5 text-emerald-300 text-xs md:text-sm font-medium">
+                    <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"></path></svg>
+                    <span>100% private: files are processed in your browser and never uploaded</span>
+                </div>
+            </div>
+
+            <!-- Warnings and errors -->
+            <div id="notices" class="flex flex-col gap-3 mb-6 empty:hidden" role="status" aria-live="polite"></div>
+
+            <!-- Step 1: pick files -->
+            <section id="picker">
+                <label id="dropzone" for="file-input" class="dropzone glass block rounded-3xl border-2 border-dashed border-white/15 px-6 py-14 md:py-20 text-center cursor-pointer transition-colors hover:bg-white/5">
+                    <input id="file-input" type="file" accept="application/pdf,.pdf" multiple class="sr-only">
+                    <span class="mx-auto mb-5 w-14 h-14 rounded-2xl bg-fuchsia-500/15 text-fuchsia-300 flex items-center justify-center">
+                        <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12"></path></svg>
+                    </span>
+                    <span class="inline-block px-7 py-3.5 rounded-full bg-white text-black font-bold text-base md:text-lg hover:bg-gray-200 transition-colors">Select PDF files</span>
+                    <span class="block mt-4 text-gray-400 text-sm">or drop PDFs here</span>
+                    <span id="limits-line" class="block mt-6 text-xs text-gray-400">Up to 20 files · 300 MB per file · 500 MB in total</span>
+                </label>
+            </section>
+
+            <!-- Step 2: options + files -->
+            <section id="workspace" class="hidden">
+                <fieldset id="levels" class="mb-8">
+                    <legend class="text-sm font-bold tracking-[0.2em] uppercase text-gray-400 mb-4">Compression level</legend>
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                        <label class="level cursor-pointer">
+                            <input type="radio" name="level" value="extreme" class="sr-only">
+                            <span class="level-card glass flex sm:flex-col gap-3 h-full rounded-2xl border border-white/10 p-4 md:p-5 transition-colors hover:bg-white/5">
+                                <span class="level-dot mt-1 sm:mt-0 w-3.5 h-3.5 shrink-0 rounded-full border-2 border-white/30 transition-all"></span>
+                                <span>
+                                    <span class="block font-bold text-white">Extreme</span>
+                                    <span class="block text-sm text-gray-400 mt-1">Smallest file, lower image quality</span>
+                                </span>
+                            </span>
+                        </label>
+                        <label class="level cursor-pointer">
+                            <input type="radio" name="level" value="recommended" class="sr-only" checked>
+                            <span class="level-card glass flex sm:flex-col gap-3 h-full rounded-2xl border border-white/10 p-4 md:p-5 transition-colors hover:bg-white/5">
+                                <span class="level-dot mt-1 sm:mt-0 w-3.5 h-3.5 shrink-0 rounded-full border-2 border-white/30 transition-all"></span>
+                                <span>
+                                    <span class="block font-bold text-white">Recommended</span>
+                                    <span class="block text-sm text-gray-400 mt-1">Good quality, good compression</span>
+                                </span>
+                            </span>
+                        </label>
+                        <label class="level cursor-pointer">
+                            <input type="radio" name="level" value="low" class="sr-only">
+                            <span class="level-card glass flex sm:flex-col gap-3 h-full rounded-2xl border border-white/10 p-4 md:p-5 transition-colors hover:bg-white/5">
+                                <span class="level-dot mt-1 sm:mt-0 w-3.5 h-3.5 shrink-0 rounded-full border-2 border-white/30 transition-all"></span>
+                                <span>
+                                    <span class="block font-bold text-white">Less</span>
+                                    <span class="block text-sm text-gray-400 mt-1">High quality, less compression</span>
+                                </span>
+                            </span>
+                        </label>
+                    </div>
+                </fieldset>
+
+                <div class="flex items-center justify-between mb-4">
+                    <h2 class="text-sm font-bold tracking-[0.2em] uppercase text-gray-400">Files <span id="usage" class="ml-2 normal-case tracking-normal font-medium text-gray-400"></span></h2>
+                    <label for="file-input-more" class="text-sm font-semibold text-fuchsia-300 hover:text-fuchsia-200 cursor-pointer transition-colors">
+                        + Add more
+                        <input id="file-input-more" type="file" accept="application/pdf,.pdf" multiple class="sr-only">
+                    </label>
+                </div>
+                <ul id="file-list" class="flex flex-col gap-3 mb-8" aria-live="polite"></ul>
+
+                <div id="summary" class="hidden glass rounded-2xl border border-white/10 p-5 mb-6 text-center" aria-live="polite"></div>
+
+                <div class="flex flex-col sm:flex-row gap-3">
+                    <button id="compress-btn" type="button" class="flex-1 group relative overflow-hidden rounded-full p-[1px] cursor-pointer disabled:cursor-not-allowed disabled:opacity-60">
+                        <span class="absolute inset-0 bg-gradient-to-r from-blue-500 via-purple-500 to-pink-500 opacity-70 group-hover:opacity-100 transition-opacity"></span>
+                        <span class="relative block bg-[#050505] px-8 py-4 rounded-full text-lg font-bold">Compress PDF</span>
+                    </button>
+                    <button id="download-all-btn" type="button" class="hidden flex-1 px-8 py-4 rounded-full bg-white text-black text-lg font-bold hover:bg-gray-200 transition-colors cursor-pointer">Download all</button>
+                    <button id="reset-btn" type="button" class="px-8 py-4 rounded-full glass border-white/10 text-gray-300 font-semibold hover:bg-white/10 hover:text-white transition-colors cursor-pointer">Start over</button>
+                </div>
+            </section>
+
+            <!-- How it works -->
+            <section class="mt-20 md:mt-24 grid grid-cols-1 md:grid-cols-3 gap-4">
+                <div class="glass rounded-3xl p-6">
+                    <div class="w-10 h-10 rounded-xl bg-blue-500/20 text-blue-400 flex items-center justify-center mb-4 font-bold">1</div>
+                    <h3 class="font-bold text-white mb-2">Stays on your device</h3>
+                    <p class="text-sm text-gray-400 leading-relaxed">The PDF is opened and rewritten by your browser. Nothing is sent to a server, so confidential documents are safe.</p>
+                </div>
+                <div class="glass rounded-3xl p-6">
+                    <div class="w-10 h-10 rounded-xl bg-purple-500/20 text-purple-400 flex items-center justify-center mb-4 font-bold">2</div>
+                    <h3 class="font-bold text-white mb-2">Images get optimized</h3>
+                    <p class="text-sm text-gray-400 leading-relaxed">Photos and scans are resized and re-encoded. Text, fonts and vector graphics are kept untouched, so they stay crisp.</p>
+                </div>
+                <div class="glass rounded-3xl p-6">
+                    <div class="w-10 h-10 rounded-xl bg-pink-500/20 text-pink-400 flex items-center justify-center mb-4 font-bold">3</div>
+                    <h3 class="font-bold text-white mb-2">Never larger</h3>
+                    <p class="text-sm text-gray-400 leading-relaxed">If a file is already well optimized, you get the original back instead of a bigger copy. Text-only PDFs usually shrink the least.</p>
+                </div>
+            </section>
+
+            <!-- Privacy & limits -->
+            <section class="mt-6 glass rounded-3xl p-6 md:p-8">
+                <h2 class="text-xl font-bold text-white mb-6">Privacy &amp; limits</h2>
+                <dl class="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-6 text-sm">
+                    <div>
+                        <dt class="font-semibold text-white mb-1">Where are my files stored?</dt>
+                        <dd class="text-gray-400 leading-relaxed">Nowhere but this browser tab. Files are never uploaded, so there is no server copy to keep or delete.</dd>
+                    </div>
+                    <div>
+                        <dt class="font-semibold text-white mb-1">When are they deleted?</dt>
+                        <dd class="text-gray-400 leading-relaxed">Compressed files live in the tab's memory only until you click <span class="text-gray-300">Start over</span>, change the level, remove the file or close the tab. Then they are gone for good.</dd>
+                    </div>
+                    <div>
+                        <dt class="font-semibold text-white mb-1">How big can my files be?</dt>
+                        <dd id="limits-detail" class="text-gray-400 leading-relaxed">On computers: up to 20 files, 300 MB per file and 500 MB in total. On phones and tablets: up to 10 files, 100 MB per file and 200 MB in total, because they have less memory.</dd>
+                    </div>
+                    <div>
+                        <dt class="font-semibold text-white mb-1">Which PDFs can't be compressed?</dt>
+                        <dd class="text-gray-400 leading-relaxed">Password-protected and damaged PDFs. PDFs with mostly text or vector graphics are already small and usually shrink only a little.</dd>
+                    </div>
+                </dl>
+            </section>
+        </div>
+    </main>
+
+    <footer class="border-t border-white/10 py-8 px-6">
+        <div class="max-w-3xl mx-auto flex flex-col md:flex-row justify-between items-center gap-4 text-gray-400 text-sm font-medium">
+            <p>© <span id="current-year">2026</span> Serhan Demirel. All rights reserved.</p>
+            <div class="flex gap-6">
+                <a href="/" class="hover:text-white transition-colors">Home</a>
+                <a href="/tools/" class="hover:text-white transition-colors">Tools</a>
+                <a href="https://linkedin.com/in/serhandemirel" target="_blank" rel="noopener" class="hover:text-white transition-colors">LinkedIn</a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="compress.js?v=4" defer></script>
+    <script src="app.js?v=4" defer></script>
+</body>
+</html>
