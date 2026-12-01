@@ -24,4 +24,9 @@ npm install
 npm run build:css   # src/main.css -> assets/css/main.css (commit the output)
 ```
 
-Re-run `build:css` after adding new Tailwind classes to `index.html` or `assets/js/i18n.js`, and bump the `?v=` on the stylesheet link.
+Re-run `build:css` after adding new Tailwind classes to `index.html`, `assets/js/i18n.js` or anything under `tools/`, and bump the `?v=` on the stylesheet link.
+
+## Tools
+Small utilities live under `/tools/`, each in its own folder named after the tool (`/tools/<tool-name>/index.html`). They are English only for now and run fully in the browser.
+
+- `/tools/pdf-compressor/` – compresses PDFs locally with [pdf-lib](https://github.com/Hopding/pdf-lib) (vendored in `assets/js/vendor/`, MIT). Embedded images are downscaled and re-encoded as JPEG; text and vectors are left untouched. Levels are set in `tools/pdf-compressor/compress.js`.
