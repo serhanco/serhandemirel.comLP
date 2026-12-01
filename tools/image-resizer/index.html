@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Resize Images by Pixels or Percentage – Free, In-Browser | Serhan Demirel</title>
+    <meta name="description" content="Resize JPG, PNG, WebP and other images by exact pixels or percentage for free. Resizing runs in your browser, so your images never leave your device. Batch resize up to 50 images.">
+    <meta name="author" content="Serhan Demirel">
+    <meta name="theme-color" content="#050505">
+    <link rel="canonical" href="https://serhandemirel.com/tools/image-resizer/">
+
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+    <link rel="manifest" href="/site.webmanifest">
+    <link rel="shortcut icon" href="/favicon.ico">
+
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://serhandemirel.com/tools/image-resizer/">
+    <meta property="og:title" content="Resize Images – Free, Private, In-Browser">
+    <meta property="og:description" content="Resize images by pixels or percentage without uploading them anywhere.">
+    <meta property="og:image" content="https://serhandemirel.com/img/SD-logo-300px.webp">
+    <meta property="twitter:card" content="summary_large_image">
+    <meta property="twitter:title" content="Resize Images – Free, Private, In-Browser">
+    <meta property="twitter:description" content="Resize images by pixels or percentage without uploading them anywhere.">
+    <meta property="twitter:image" content="https://serhandemirel.com/img/SD-logo-300px.webp">
+
+    <!-- Google Tag Manager (loaded on first interaction, or ~3s after page load) -->
+    <script>
+    (function(w,d,s,l,i){
+        w[l]=w[l]||[];
+        var started=false;
+        function load(){
+            if(started)return;started=true;
+            w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});
+            var f=d.getElementsByTagName(s)[0],j=d.createElement(s);
+            j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+(l!='dataLayer'?'&l='+l:'');
+            f.parentNode.insertBefore(j,f);
+        }
+        ['scroll','pointerdown','keydown','touchstart'].forEach(function(ev){
+            w.addEventListener(ev,load,{once:true,passive:true});
+        });
+        w.addEventListener('load',function(){setTimeout(load,3000);});
+    })(window,document,'script','dataLayer','GTM-5JJSC7D5');
+    </script>
+
+    <link rel="preload" href="/assets/fonts/inter/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="/assets/css/main.css?v=4">
+
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": "Image Resizer",
+        "url": "https://serhandemirel.com/tools/image-resizer/",
+        "applicationCategory": "MultimediaApplication",
+        "operatingSystem": "Any (web browser)",
+        "offers": {
+            "@type": "Offer",
+            "price": "0",
+            "priceCurrency": "USD"
+        },
+        "author": {
+            "@type": "Person",
+            "name": "Serhan Demirel",
+            "url": "https://serhandemirel.com"
+        }
+    }
+    </script>
+
+    <style>
+        body { font-family: 'Inter', sans-serif; background-color: #050505; color: #fff; -webkit-font-smoothing: antialiased; }
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #050505; }
+        ::-webkit-scrollbar-thumb { background: #222; border-radius: 4px; }
+        .glass { background: rgba(255,255,255,0.03); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); border: 1px solid rgba(255,255,255,0.05); }
+        .dropzone.is-over { border-color: rgba(232,121,249,0.8); background: rgba(232,121,249,0.06); }
+        .opt input:checked + .opt-card { border-color: rgba(232,121,249,0.7); background: rgba(255,255,255,0.08); }
+        .opt input:focus-visible + .opt-card { outline: 2px solid #e879f9; outline-offset: 2px; }
+        .opt input:checked + .opt-card .opt-dot { background: #e879f9; box-shadow: 0 0 0 3px rgba(232,121,249,0.25); border-color: transparent; }
+        fieldset:disabled { opacity: .6; }
+        input[type=number]::-webkit-inner-spin-button { opacity: .4; }
+    </style>
+</head>
+<body class="selection:bg-fuchsia-500 selection:text-white min-h-screen flex flex-col bg-[#050505] overflow-x-hidden">
+
+    <nav class="fixed top-6 left-1/2 -translate-x-1/2 z-[110] w-[90%] max-w-4xl rounded-full bg-white/5 backdrop-blur-xl border border-white/10 px-6 py-4 flex justify-between items-center">
+        <a href="/" class="text-xl font-extrabold tracking-tighter text-white" aria-label="Serhan Demirel – home">SD.</a>
+        <div class="flex items-center gap-5 md:gap-8 text-sm font-medium text-gray-300">
+            <a href="/tools/" class="hover:text-white transition-colors">Tools</a>
+            <a href="/#contact" class="px-5 py-2 rounded-full bg-white text-black font-semibold hover:bg-gray-200 transition-colors">Contact</a>
+        </div>
+    </nav>
+
+    <main class="relative flex-1 overflow-x-clip pt-36 md:pt-44 pb-24 px-6">
+        <div class="absolute top-[-10%] left-[-20%] md:left-[-10%] w-[400px] md:w-[50vw] h-[400px] md:h-[50vw] rounded-full bg-purple-900/30 blur-[100px] md:blur-[150px] pointer-events-none"></div>
+        <div class="absolute top-[30%] right-[-20%] md:right-[-10%] w-[350px] md:w-[35vw] h-[350px] md:h-[35vw] rounded-full bg-fuchsia-900/20 blur-[100px] md:blur-[120px] pointer-events-none"></div>
+
+        <div class="relative z-10 max-w-3xl mx-auto">
+            <div class="text-center mb-10 md:mb-12">
+                <a href="/tools/" class="text-sm font-bold tracking-[0.2em] uppercase text-purple-400 hover:text-purple-300 transition-colors">Tools</a>
+                <h1 class="text-4xl md:text-6xl font-black tracking-tight mt-4 mb-4 text-white">Resize Image</h1>
+                <p class="text-base md:text-lg text-gray-400 max-w-xl mx-auto">Change the width and height of one or many images, in pixels or by percentage.</p>
+                <div class="inline-flex items-center gap-2 mt-6 px-3 py-1.5 rounded-full border border-emerald-400/20 bg-emerald-400/5 text-emerald-300 text-xs md:text-sm font-medium">
+                    <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"></path></svg>
+                    <span>100% private: images are processed in your browser and never uploaded</span>
+                </div>
+            </div>
+
+            <!-- Warnings and errors -->
+            <div id="notices" class="flex flex-col gap-3 mb-6 empty:hidden" role="status" aria-live="polite"></div>
+
+            <!-- Step 1: pick images -->
+            <section id="picker">
+                <label id="dropzone" for="file-input" class="dropzone glass block rounded-3xl border-2 border-dashed border-white/15 px-6 py-14 md:py-20 text-center cursor-pointer transition-colors hover:bg-white/5">
+                    <input id="file-input" type="file" accept="image/*,.heic,.heif,.avif,.webp" multiple class="sr-only">
+                    <span class="mx-auto mb-5 w-14 h-14 rounded-2xl bg-fuchsia-500/15 text-fuchsia-300 flex items-center justify-center">
+                        <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg>
+                    </span>
+                    <span class="inline-block px-7 py-3.5 rounded-full bg-white text-black font-bold text-base md:text-lg hover:bg-gray-200 transition-colors">Select images</span>
+                    <span class="block mt-4 text-gray-400 text-sm">or drop images here, or paste with Ctrl+V</span>
+                    <span class="block mt-6 text-xs text-gray-400">JPG, PNG, WebP, AVIF, GIF, BMP, HEIC*</span>
+                    <span id="limits-line" class="block mt-1 text-xs text-gray-400">Up to 50 images · 50 MB each · 500 MB in total · 100 MP max</span>
+                </label>
+            </section>
+
+            <!-- Step 2: options + images -->
+            <section id="workspace" class="hidden">
+                <fieldset id="options" class="mb-8">
+                    <legend class="text-sm font-bold tracking-[0.2em] uppercase text-gray-400 mb-4">Resize</legend>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <label class="opt cursor-pointer">
+                            <input type="radio" name="mode" value="size" class="sr-only" checked>
+                            <span class="opt-card glass flex sm:flex-col gap-3 h-full rounded-2xl border border-white/10 p-4 md:p-5 transition-colors hover:bg-white/5">
+                                <span class="opt-dot mt-1 sm:mt-0 w-3.5 h-3.5 shrink-0 rounded-full border-2 border-white/30 transition-all"></span>
+                                <span>
+                                    <span class="block font-bold text-white">By size</span>
+                                    <span class="fmt-note block text-sm text-gray-400 mt-1">Set width and height in pixels</span>
+                                </span>
+                            </span>
+                        </label>
+                        <label class="opt cursor-pointer">
+                            <input type="radio" name="mode" value="percent" class="sr-only">
+                            <span class="opt-card glass flex sm:flex-col gap-3 h-full rounded-2xl border border-white/10 p-4 md:p-5 transition-colors hover:bg-white/5">
+                                <span class="opt-dot mt-1 sm:mt-0 w-3.5 h-3.5 shrink-0 rounded-full border-2 border-white/30 transition-all"></span>
+                                <span>
+                                    <span class="block font-bold text-white">By percentage</span>
+                                    <span class="fmt-note block text-sm text-gray-400 mt-1">Scale every image by the same amount</span>
+                                </span>
+                            </span>
+                        </label>
+                    </div>
+                    <div id="size-fields" class="mt-6">
+                        <div class="grid grid-cols-2 gap-3">
+                            <label class="block"><span class="block text-sm font-semibold text-white mb-2">Width (px)</span>
+                                <input id="width" type="number" inputmode="numeric" min="1" max="16384" step="1" placeholder="Auto" class="w-full rounded-xl bg-white/5 border border-white/15 px-4 py-3 text-white placeholder-gray-500 focus:outline-none focus:border-fuchsia-400/70"></label>
+                            <label class="block"><span class="block text-sm font-semibold text-white mb-2">Height (px)</span>
+                                <input id="height" type="number" inputmode="numeric" min="1" max="16384" step="1" placeholder="Auto" class="w-full rounded-xl bg-white/5 border border-white/15 px-4 py-3 text-white placeholder-gray-500 focus:outline-none focus:border-fuchsia-400/70"></label>
+                        </div>
+                        <p id="size-hint" class="text-xs text-gray-400 mt-2"></p>
+                        <div class="mt-4 flex flex-col sm:flex-row gap-3 sm:gap-6 text-sm text-gray-300">
+                            <label class="inline-flex items-center gap-2 cursor-pointer"><input id="keep-ratio" type="checkbox" checked class="w-4 h-4 accent-fuchsia-400"> Keep aspect ratio</label>
+                            <label class="inline-flex items-center gap-2 cursor-pointer"><input id="no-enlarge" type="checkbox" checked class="w-4 h-4 accent-fuchsia-400"> Don’t enlarge smaller images</label>
+                        </div>
+                    </div>
+                    <div id="percent-fields" class="mt-6 hidden">
+                        <label for="percent" class="block text-sm font-semibold text-white mb-2">Percentage of the original size</label>
+                        <div class="flex flex-wrap items-center gap-3">
+                            <div class="relative w-32"><input id="percent" type="number" inputmode="numeric" min="1" max="400" step="1" value="50" class="w-full rounded-xl bg-white/5 border border-white/15 px-4 py-3 text-white placeholder-gray-500 focus:outline-none focus:border-fuchsia-400/70 pr-9"><span class="absolute right-4 top-1/2 -translate-y-1/2 text-gray-400">%</span></div>
+                            <button type="button" data-percent="25" class="px-4 py-2 rounded-full border border-white/15 text-sm font-semibold text-gray-300 hover:text-white hover:bg-white/10 cursor-pointer">25%</button>
+                            <button type="button" data-percent="50" class="px-4 py-2 rounded-full border border-white/15 text-sm font-semibold text-gray-300 hover:text-white hover:bg-white/10 cursor-pointer">50%</button>
+                            <button type="button" data-percent="75" class="px-4 py-2 rounded-full border border-white/15 text-sm font-semibold text-gray-300 hover:text-white hover:bg-white/10 cursor-pointer">75%</button>
+                        </div>
+                    </div>
+                </fieldset>
+
+                <div class="flex items-center justify-between mb-4">
+                    <h2 class="text-sm font-bold tracking-[0.2em] uppercase text-gray-400">Images <span id="usage" class="ml-2 normal-case tracking-normal font-medium text-gray-400"></span></h2>
+                    <label for="file-input-more" class="text-sm font-semibold text-fuchsia-300 hover:text-fuchsia-200 cursor-pointer transition-colors">
+                        + Add more
+                        <input id="file-input-more" type="file" accept="image/*,.heic,.heif,.avif,.webp" multiple class="sr-only">
+                    </label>
+                </div>
+                <ul id="file-list" class="flex flex-col gap-3 mb-8" aria-live="polite"></ul>
+
+                <div id="summary" class="hidden glass rounded-2xl border border-white/10 p-5 mb-6 text-center" aria-live="polite"></div>
+
+                <div class="flex flex-col sm:flex-row gap-3">
+                    <button id="run-btn" type="button" class="flex-1 group relative overflow-hidden rounded-full p-[1px] cursor-pointer disabled:cursor-not-allowed disabled:opacity-60">
+                        <span class="absolute inset-0 bg-gradient-to-r from-blue-500 via-purple-500 to-pink-500 opacity-70 group-hover:opacity-100 transition-opacity"></span>
+                        <span class="relative block bg-[#050505] px-8 py-4 rounded-full text-lg font-bold">Resize Image</span>
+                    </button>
+                    <button id="download-all-btn" type="button" class="hidden flex-1 px-8 py-4 rounded-full bg-white text-black text-lg font-bold hover:bg-gray-200 transition-colors cursor-pointer disabled:opacity-60">Download all (.zip)</button>
+                    <button id="reset-btn" type="button" class="px-8 py-4 rounded-full glass border-white/10 text-gray-300 font-semibold hover:bg-white/10 hover:text-white transition-colors cursor-pointer">Start over</button>
+                </div>
+            </section>
+
+            <!-- How it works -->
+            <section class="mt-20 md:mt-24 grid grid-cols-1 md:grid-cols-3 gap-4">
+                <div class="glass rounded-3xl p-6">
+                    <div class="w-10 h-10 rounded-xl bg-blue-500/20 text-blue-400 flex items-center justify-center mb-4 font-bold">1</div>
+                    <h3 class="font-bold text-white mb-2">Stays on your device</h3>
+                    <p class="text-sm text-gray-400 leading-relaxed">Images are resized by your browser. Nothing is sent to a server, so private photos stay private.</p>
+                </div>
+                <div class="glass rounded-3xl p-6">
+                    <div class="w-10 h-10 rounded-xl bg-purple-500/20 text-purple-400 flex items-center justify-center mb-4 font-bold">2</div>
+                    <h3 class="font-bold text-white mb-2">Sharp results</h3>
+                    <p class="text-sm text-gray-400 leading-relaxed">Large reductions are done in several high-quality steps, so edges stay smooth instead of jagged.</p>
+                </div>
+                <div class="glass rounded-3xl p-6">
+                    <div class="w-10 h-10 rounded-xl bg-pink-500/20 text-pink-400 flex items-center justify-center mb-4 font-bold">3</div>
+                    <h3 class="font-bold text-white mb-2">Same format</h3>
+                    <p class="text-sm text-gray-400 leading-relaxed">JPG stays JPG and PNG stays PNG (transparency included). Formats a browser can’t save, like HEIC, become JPG.</p>
+                </div>
+            </section>
+
+            <!-- Privacy & limits -->
+            <section class="mt-6 glass rounded-3xl p-6 md:p-8">
+                <h2 class="text-xl font-bold text-white mb-6">Privacy &amp; limits</h2>
+                <dl class="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-6 text-sm">
+                    <div>
+                        <dt class="font-semibold text-white mb-1">Where are my images stored?</dt>
+                        <dd class="text-gray-400 leading-relaxed">Nowhere but this browser tab. Images are never uploaded, so there is no server copy to keep or delete.</dd>
+                    </div>
+                    <div>
+                        <dt class="font-semibold text-white mb-1">When are they deleted?</dt>
+                        <dd class="text-gray-400 leading-relaxed">Results live in the tab’s memory only until you click <span class="text-gray-300">Start over</span>, change an option, remove the image or close the tab. Then they are gone for good.</dd>
+                    </div>
+                    <div>
+                        <dt class="font-semibold text-white mb-1">How big can my images be?</dt>
+                        <dd id="limits-detail" class="text-gray-400 leading-relaxed">On computers: up to 50 images, 50 MB and 100 megapixels per image, 500 MB in total. On phones and tablets: up to 20 images, 25 MB and 16.7 megapixels per image, 150 MB in total, because they have less memory.</dd>
+                    </div>
+                    <div>
+                        <dt class="font-semibold text-white mb-1">What else changes?</dt>
+                        <dd class="text-gray-400 leading-relaxed">Photos are rotated the right way up and hidden metadata such as GPS location (EXIF) is removed. Animated images keep just their first frame.</dd>
+                    </div>
+                </dl>
+            </section>
+
+            <!-- More tools -->
+            <section class="mt-6 flex flex-wrap items-center justify-center gap-3">
+                <span class="text-sm text-gray-400 mr-1">More tools:</span>
+                <a href="/tools/image-compressor/" class="px-4 py-2 rounded-full border border-white/10 text-sm font-semibold text-gray-300 hover:text-white hover:bg-white/10 transition-colors">Compress Image</a> <a href="/tools/image-converter/" class="px-4 py-2 rounded-full border border-white/10 text-sm font-semibold text-gray-300 hover:text-white hover:bg-white/10 transition-colors">Convert Image</a> <a href="/tools/pdf-compressor/" class="px-4 py-2 rounded-full border border-white/10 text-sm font-semibold text-gray-300 hover:text-white hover:bg-white/10 transition-colors">Compress PDF</a>
+            </section>
+        </div>
+    </main>
+
+    <footer class="border-t border-white/10 py-8 px-6">
+        <div class="max-w-3xl mx-auto flex flex-col md:flex-row justify-between items-center gap-4 text-gray-400 text-sm font-medium">
+            <p>© <span id="current-year">2026</span> Serhan Demirel. All rights reserved.</p>
+            <div class="flex gap-6">
+                <a href="/" class="hover:text-white transition-colors">Home</a>
+                <a href="/tools/" class="hover:text-white transition-colors">Tools</a>
+                <a href="https://linkedin.com/in/serhandemirel" target="_blank" rel="noopener" class="hover:text-white transition-colors">LinkedIn</a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="page.js?v=1" defer></script>
+    <script src="/assets/js/image-tools/app.js?v=1" defer></script>
+</body>
+</html>
