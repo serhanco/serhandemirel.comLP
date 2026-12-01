@@ -4,6 +4,7 @@
  *   data-i18n-aria="key" (aria-label) and data-i18n-wa="key" (WhatsApp prefill).
  * - English is the default; the visitor's choice is stored in localStorage.
  * - Language order in the switcher: TR, EN, FR, NL, IT, ES (EN stays the default).
+ * - Shared by the home page and /tools/* (whose menu and footer come from site-chrome.js).
  */
 (function () {
     const STORAGE_KEY = 'sd-lang';
@@ -26,6 +27,7 @@
             'lang.label': 'Language',
             'nav.expertise': 'Expertise',
             'nav.brands': 'Brands',
+            'nav.tools': 'Tools',
             'nav.contact': 'Contact',
             'nav.letsTalk': "Let's Talk",
             'hero.badge': 'Engineering the digital future',
@@ -91,6 +93,7 @@
             'lang.label': 'Dil',
             'nav.expertise': 'Uzmanlık',
             'nav.brands': 'Markalar',
+            'nav.tools': 'Araçlar',
             'nav.contact': 'İletişim',
             'nav.letsTalk': 'Konuşalım',
             'hero.badge': 'Dijital geleceği inşa ediyoruz',
@@ -156,6 +159,7 @@
             'lang.label': 'Langue',
             'nav.expertise': 'Expertise',
             'nav.brands': 'Marques',
+            'nav.tools': 'Outils',
             'nav.contact': 'Contact',
             'nav.letsTalk': 'Parlons-en',
             'hero.badge': "Concevoir l'avenir numérique",
@@ -221,6 +225,7 @@
             'lang.label': 'Taal',
             'nav.expertise': 'Expertise',
             'nav.brands': 'Merken',
+            'nav.tools': 'Tools',
             'nav.contact': 'Contact',
             'nav.letsTalk': 'Laten we praten',
             'hero.badge': 'Bouwen aan de digitale toekomst',
@@ -286,6 +291,7 @@
             'lang.label': 'Lingua',
             'nav.expertise': 'Competenze',
             'nav.brands': 'Brand',
+            'nav.tools': 'Strumenti',
             'nav.contact': 'Contatti',
             'nav.letsTalk': 'Parliamone',
             'hero.badge': 'Progettiamo il futuro digitale',
@@ -351,6 +357,7 @@
             'lang.label': 'Idioma',
             'nav.expertise': 'Experiencia',
             'nav.brands': 'Marcas',
+            'nav.tools': 'Herramientas',
             'nav.contact': 'Contacto',
             'nav.letsTalk': 'Hablemos',
             'hero.badge': 'Construyendo el futuro digital',
@@ -433,15 +440,17 @@
     }
 
     function flagSrc(code) {
-        return 'assets/img/flags/' + code + '.svg';
+        return '/assets/img/flags/' + code + '.svg';
     }
 
     function applyTranslations() {
         document.documentElement.lang = currentLang;
-        document.title = 'Serhan Demirel | ' + t('hero.title');
-
-        const metaDesc = document.querySelector('meta[name="description"]');
-        if (metaDesc) metaDesc.setAttribute('content', t('meta.description'));
+        // Pages with their own title/description (e.g. /tools/*) opt out with <html data-keep-meta>.
+        if (!document.documentElement.hasAttribute('data-keep-meta')) {
+            document.title = 'Serhan Demirel | ' + t('hero.title');
+            const metaDesc = document.querySelector('meta[name="description"]');
+            if (metaDesc) metaDesc.setAttribute('content', t('meta.description'));
+        }
 
         document.querySelectorAll('[data-i18n]').forEach(el => {
             el.textContent = t(el.getAttribute('data-i18n'));
