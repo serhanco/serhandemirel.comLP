@@ -74,7 +74,7 @@
     let busy = false;
     let adding = false;
 
-    $('current-year').textContent = new Date().getFullYear();
+    if ($('current-year')) $('current-year').textContent = new Date().getFullYear();
 
     // --- Helpers ---
     function mb(n) { return Math.round(n / MB) + ' MB'; }

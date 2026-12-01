@@ -41,7 +41,6 @@
     let busy = false;
     let libPromise = null;
 
-    $('current-year').textContent = new Date().getFullYear();
     $('limits-line').textContent = 'Up to ' + LIMITS.maxFiles + ' files · ' + mb(LIMITS.maxFileBytes) + ' per file · '
         + mb(LIMITS.maxTotalBytes) + ' in total' + (constrained ? ' on this device' : '');
 

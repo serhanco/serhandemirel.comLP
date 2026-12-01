@@ -1,7 +1,8 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-keep-meta>
 <head>
     <meta charset="UTF-8">
+    <script>try{var l=localStorage.getItem('sd-lang');if(/^(en|tr|fr|nl|it|es)$/.test(l))document.documentElement.lang=l;}catch(e){}</script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Resize Images by Pixels or Percentage – Free, In-Browser | Serhan Demirel</title>
     <meta name="description" content="Resize JPG, PNG, WebP and other images by exact pixels or percentage for free. Resizing runs in your browser, so your images never leave your device. Batch resize up to 50 images.">
@@ -45,7 +46,7 @@
     </script>
 
     <link rel="preload" href="/assets/fonts/inter/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="/assets/css/main.css?v=4">
+    <link rel="stylesheet" href="/assets/css/main.css?v=6">
 
     <script type="application/ld+json">
     {
@@ -69,11 +70,7 @@
     </script>
 
     <style>
-        body { font-family: 'Inter', sans-serif; background-color: #050505; color: #fff; -webkit-font-smoothing: antialiased; }
-        ::-webkit-scrollbar { width: 8px; }
-        ::-webkit-scrollbar-track { background: #050505; }
-        ::-webkit-scrollbar-thumb { background: #222; border-radius: 4px; }
-        .glass { background: rgba(255,255,255,0.03); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); border: 1px solid rgba(255,255,255,0.05); }
+        /* Tool-specific styles only; the site theme lives in /assets/css/main.css */
         .dropzone.is-over { border-color: rgba(232,121,249,0.8); background: rgba(232,121,249,0.06); }
         .opt input:checked + .opt-card { border-color: rgba(232,121,249,0.7); background: rgba(255,255,255,0.08); }
         .opt input:focus-visible + .opt-card { outline: 2px solid #e879f9; outline-offset: 2px; }
@@ -82,17 +79,9 @@
         input[type=number]::-webkit-inner-spin-button { opacity: .4; }
     </style>
 </head>
-<body class="selection:bg-fuchsia-500 selection:text-white min-h-screen flex flex-col bg-[#050505] overflow-x-hidden">
+<body class="selection:bg-fuchsia-500 selection:text-white relative bg-[#050505] overflow-x-hidden">
 
-    <nav class="fixed top-6 left-1/2 -translate-x-1/2 z-[110] w-[90%] max-w-4xl rounded-full bg-white/5 backdrop-blur-xl border border-white/10 px-6 py-4 flex justify-between items-center">
-        <a href="/" class="text-xl font-extrabold tracking-tighter text-white" aria-label="Serhan Demirel – home">SD.</a>
-        <div class="flex items-center gap-5 md:gap-8 text-sm font-medium text-gray-300">
-            <a href="/tools/" class="hover:text-white transition-colors">Tools</a>
-            <a href="/#contact" class="px-5 py-2 rounded-full bg-white text-black font-semibold hover:bg-gray-200 transition-colors">Contact</a>
-        </div>
-    </nav>
-
-    <main class="relative flex-1 overflow-x-clip pt-36 md:pt-44 pb-24 px-6">
+    <main lang="en" class="relative flex-1 overflow-x-clip pt-36 md:pt-44 pb-24 px-6">
         <div class="absolute top-[-10%] left-[-20%] md:left-[-10%] w-[400px] md:w-[50vw] h-[400px] md:h-[50vw] rounded-full bg-purple-900/30 blur-[100px] md:blur-[150px] pointer-events-none"></div>
         <div class="absolute top-[30%] right-[-20%] md:right-[-10%] w-[350px] md:w-[35vw] h-[350px] md:h-[35vw] rounded-full bg-fuchsia-900/20 blur-[100px] md:blur-[120px] pointer-events-none"></div>
 
@@ -245,18 +234,10 @@
         </div>
     </main>
 
-    <footer class="border-t border-white/10 py-8 px-6">
-        <div class="max-w-3xl mx-auto flex flex-col md:flex-row justify-between items-center gap-4 text-gray-400 text-sm font-medium">
-            <p>© <span id="current-year">2026</span> Serhan Demirel. All rights reserved.</p>
-            <div class="flex gap-6">
-                <a href="/" class="hover:text-white transition-colors">Home</a>
-                <a href="/tools/" class="hover:text-white transition-colors">Tools</a>
-                <a href="https://linkedin.com/in/serhandemirel" target="_blank" rel="noopener" class="hover:text-white transition-colors">LinkedIn</a>
-            </div>
-        </div>
-    </footer>
-
+    <!-- Same menu, footer and contact modal as the home page (generated from index.html) -->
+    <script src="/assets/js/site-chrome.js?v=1"></script>
+    <script src="/assets/js/i18n.js?v=4"></script>
     <script src="page.js?v=1" defer></script>
-    <script src="/assets/js/image-tools/app.js?v=1" defer></script>
+    <script src="/assets/js/image-tools/app.js?v=2" defer></script>
 </body>
 </html>
