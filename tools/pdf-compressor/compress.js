@@ -1,7 +1,7 @@
 /*
  * In-browser PDF compression for serhandemirel.com/tools/pdf-compressor/
  *
- * Nothing is uploaded: the PDF is parsed with pdf-lib (window.PDFLib) and rewritten
+ * Nothing is uploaded: the PDF is parsed with pdf-lib (PDFLib global) and rewritten
  * locally. Text and vector content are kept as they are (text stays selectable);
  * the savings come from:
  *   1. Re-encoding embedded raster images as JPEG at a lower resolution/quality
@@ -10,7 +10,9 @@
  *   3. Dropping objects nothing references any more (old revisions, page thumbnails).
  *   4. Saving with compressed object streams.
  *
- * Exposes window.PdfCompressor.compress(arrayBuffer, levelKey, onProgress).
+ * Runs inside worker.js (preferred, keeps the page responsive) or on the main thread.
+ * Exposes PdfCompressor.compress(arrayBuffer, levelKey, onProgress)
+ * -> Promise<{ bytes: Uint8Array, stats: { pages, images, optimized, failed } }>.
  */
 (function () {
     'use strict';
@@ -33,9 +35,24 @@
 
     const tick = () => new Promise(r => setTimeout(r, 0));
 
+    const root = typeof self !== 'undefined' ? self : window; // window or worker scope
+
     function lib() {
-        if (!window.PDFLib) throw new Error('PDF engine failed to load.');
-        return window.PDFLib;
+        if (!root.PDFLib) throw new Error('PDF engine failed to load.');
+        return root.PDFLib;
+    }
+
+    // OffscreenCanvas works in workers; fall back to a DOM canvas on the main thread.
+    function makeCanvas(w, h) {
+        if (typeof OffscreenCanvas !== 'undefined') return new OffscreenCanvas(w, h);
+        const c = document.createElement('canvas');
+        c.width = w; c.height = h;
+        return c;
+    }
+
+    function toJpeg(canvas, quality) {
+        if (canvas.convertToBlob) return canvas.convertToBlob({ type: 'image/jpeg', quality: quality });
+        return new Promise(res => canvas.toBlob(res, 'image/jpeg', quality));
     }
 
     function compress(input, levelKey, onProgress) {
@@ -88,14 +105,16 @@
                 }
             });
 
+            const stats = { pages: doc.getPageCount(), images: images.length, optimized: 0, failed: 0 };
             let done = 0;
             for (const [ref, stream] of images) {
                 try {
                     const replacement = await recompressImage(stream);
-                    if (replacement) ctx.assign(ref, replacement);
+                    if (replacement) { ctx.assign(ref, replacement); stats.optimized++; }
                 } catch (e) {
                     // Leave any image we can't handle exactly as it was.
-                    if (window.PdfCompressor.debug) console.warn('Image skipped', ref.toString(), e);
+                    stats.failed++;
+                    if (root.PdfCompressor.debug) console.warn('[pdf-compressor] image kept as is', ref.toString(), e);
                 }
                 done++;
                 progress(0.05 + 0.8 * (done / images.length), 'Optimizing images (' + done + '/' + images.length + ')');
@@ -121,7 +140,7 @@
             await tick();
             const out = await doc.save({ useObjectStreams: true, addDefaultPage: false, updateFieldAppearances: false });
             progress(1, 'Done');
-            return out;
+            return { bytes: out, stats: stats };
         })();
 
         // ---------------------------------------------------------------------
@@ -207,8 +226,7 @@
                 if (!raw) return null;
                 const rowBytes = w * comps;
                 if (raw.length < rowBytes * h) return null;
-                const canvas = document.createElement('canvas');
-                canvas.width = w; canvas.height = h;
+                const canvas = makeCanvas(w, h);
                 const c2d = canvas.getContext('2d');
                 const img = c2d.createImageData(w, h);
                 const px = img.data;
@@ -226,8 +244,7 @@
             const scale = Math.min(1, level.maxSide / Math.max(w, h));
             const nw = Math.max(1, Math.round(w * scale));
             const nh = Math.max(1, Math.round(h * scale));
-            const out = document.createElement('canvas');
-            out.width = nw; out.height = nh;
+            const out = makeCanvas(nw, nh);
             const octx = out.getContext('2d');
             octx.fillStyle = '#fff';
             octx.fillRect(0, 0, nw, nh);
@@ -237,7 +254,7 @@
             if (typeof source.close === 'function') source.close(); // ImageBitmap
             else source.width = source.height = 0;                  // canvas: free its memory
 
-            const jpeg = await new Promise(res => out.toBlob(res, 'image/jpeg', level.quality));
+            const jpeg = await toJpeg(out, level.quality);
             out.width = out.height = 0;
             if (!jpeg) return null;
             const bytes = new Uint8Array(await jpeg.arrayBuffer());
@@ -307,5 +324,5 @@
         }
     }
 
-    window.PdfCompressor = { compress: compress, levels: Object.keys(LEVELS) };
+    root.PdfCompressor = { compress: compress, levels: Object.keys(LEVELS) };
 })();
