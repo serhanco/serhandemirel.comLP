@@ -70,15 +70,15 @@ function say(array $a, string $alici): ?bool {
     return $izin;
 }
 
-/** Linkteki kartı çözer: [ön yüz, dilek, kime, kimden, yazı, kurumsal, logo, dil] */
+/** Linkteki kartı çözer: [ön yüz, dilek, kime, kimden, yazı, kurumsal, logo, dil] ve cevap kartında sonda 1 */
 function kart(string $k): ?array {
     if (!preg_match('/^[A-Za-z0-9_-]{8,1400}$/', $k)) return null;
     $o = json_decode((string)base64_decode(strtr($k, '-_', '+/')), true);
-    if (!is_array($o) || !array_is_list($o) || count($o) !== 8) return null;
+    if (!is_array($o) || !array_is_list($o) || (count($o) !== 8 && !(count($o) === 9 && $o[8] === 1))) return null;
     if (!is_int($o[0]) || $o[0] < 0 || $o[0] > 500 || !empty($o[5])) return null;
     $dilek = is_int($o[1]) ? ($o[1] >= 0 && $o[1] < 10) : (is_string($o[1]) && mb_strlen($o[1]) <= 120);
     if (!$dilek || !is_string($o[2]) || !is_string($o[3]) || mb_strlen($o[2]) > 24 || mb_strlen($o[3]) > 24) return null;
-    return ['kime' => isim($o[2]), 'kimden' => isim($o[3]), 'dil' => !empty($o[7]) ? 'tr' : 'en'];
+    return ['kime' => isim($o[2]), 'kimden' => isim($o[3]), 'dil' => !empty($o[7]) ? 'tr' : 'en', 'cevap' => isset($o[8])];
 }
 
 /** E-postaya yalnız isme benzeyen metin girer; adres, link ve satır sonu girmez. */
@@ -103,11 +103,20 @@ function metin(array $c, string $link): array {
         $dugme = 'Open your card';
         $alt = ($c['kimden'] ?: 'Someone you know') . ' sent this card from serhandemirel.com/kart. Your email address is not stored.';
     }
+    if ($c['cevap']) {
+        if ($c['kimden']) $konu = $tr ? $c['kimden'] . ' kartına cevap verdi' : $c['kimden'] . ' replied to your card';
+        $bas = $tr ? ($c['kime'] ? $c['kime'] . ', kartına cevap geldi.' : 'Kartına cevap geldi.') : ($c['kime'] ? $c['kime'] . ', your card got a reply.' : 'Your card got a reply.');
+    }
     // Siteye özel metinler (yayin/siteler/*.json "eposta" bölümü); yazılmayanlar yukarıdaki gibi kalır
     $o = is_file(__DIR__ . '/metin.json') ? (json_decode((string)file_get_contents(__DIR__ . '/metin.json'), true)[$c['dil']] ?? []) : [];
     $sec = fn(string $ad, string $isimsiz, string $isim, string $yer, string $eski): string => $isim !== '' && isset($o[$ad]) ? str_replace($yer, $isim, $o[$ad]) : ($isim === '' && isset($o[$isimsiz]) ? $o[$isimsiz] : $eski);
-    $konu = $sec('konu', 'konuIsimsiz', $c['kimden'], '{kimden}', $konu);
-    $bas = $sec('baslik', 'baslikIsimsiz', $c['kime'], '{kime}', $bas);
+    if ($c['cevap']) {
+        $konu = $c['kimden'] !== '' ? $sec('cevapKonu', '', $c['kimden'], '{kimden}', $konu) : $sec('', 'konuIsimsiz', '', '', $konu);
+        $bas = $sec('cevapBaslik', 'cevapBaslikIsimsiz', $c['kime'], '{kime}', $bas);
+    } else {
+        $konu = $sec('konu', 'konuIsimsiz', $c['kimden'], '{kimden}', $konu);
+        $bas = $sec('baslik', 'baslikIsimsiz', $c['kime'], '{kime}', $bas);
+    }
     $govde = $o['metin'] ?? $govde;
     $dugme = $o['dugme'] ?? $dugme;
     $alt = isset($o['alt']) ? str_replace('{kimden}', $c['kimden'] ?: ($tr ? 'Bir tanıdığın' : 'Someone you know'), $o['alt']) : $alt;
