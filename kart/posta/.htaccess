@@ -1,0 +1,4 @@
+Options -Indexes
+<Files "ayar.ornek.php">
+  Require all denied
+</Files>
