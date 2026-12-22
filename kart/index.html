@@ -343,6 +343,57 @@ input[type=email]{width:100%;font:16px Rubik,sans-serif;padding:12px;border-radi
 .mhp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
 .canli .bar [data-t=draft],.canli .bar .tabs:not(.lang),.canli .stage2,.canli #segK,.canli [data-t=cuNote]{display:none!important}
 .canli .bar>div{justify-content:flex-end}
+/* ---------- Gönderen ekranı: dört adım ---------- */
+#send [data-on]{display:none}
+#send[data-s="1"] [data-on~="1"],#send[data-s="2"] [data-on~="2"],#send[data-s="3"] [data-on~="3"],#send[data-s="4"] [data-on~="4"]{display:block}
+#send{padding-top:10px}
+#send h2:focus{outline:none}
+.steps{list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;margin:0 0 10px;padding:0}
+.steps button{position:relative;width:100%;min-height:44px;border:0;background:none;color:var(--soft);font:500 14px Rubik,sans-serif;display:flex;align-items:center;justify-content:center;gap:6px;padding:0 2px;cursor:pointer}
+.steps button::after{content:"";position:absolute;left:2px;right:2px;bottom:2px;height:3px;border-radius:2px;background:rgba(255,255,255,.18)}
+.steps i{font-style:normal;font-weight:700;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-size:12px;background:rgba(255,255,255,.14);color:var(--ink);flex:none}
+.steps .done i{background:var(--gold);color:#2a1c05}.steps .done::after,.steps [aria-current]::after{background:var(--gold)}
+.steps [aria-current]{color:var(--ink);font-weight:700}.steps [aria-current] i{background:var(--ink);color:var(--bg)}
+.steps button:disabled{cursor:default}
+#send[data-s] .shead{align-items:center;gap:10px;margin:0 0 10px}
+#send[data-s="2"] .shead[data-on~="2"],#send[data-s="4"] .shead[data-on~="4"]{display:flex}
+.shead>div{flex:1;text-align:center}.shead h2{margin:0;font-size:20px;line-height:1.2}.shead .note{margin:2px 0 0;line-height:1.3}
+.arr{flex:none;width:46px;height:46px;border-radius:50%;border:1px solid var(--line);background:rgba(255,255,255,.08);color:var(--ink);display:grid;place-items:center;cursor:pointer;padding:0}.arr svg{width:22px;height:22px}
+#pvCtr .pxsnd{width:46px;padding:0;justify-content:center}#pvCtr .pxsnd span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+#send .pens{grid-template-columns:repeat(2,minmax(0,1fr))}#send .pens label{align-items:center;padding:8px 10px;min-height:56px}#send .pens label:last-child:nth-child(odd){grid-column:1/-1}
+#send .pens label>span{flex:1}#send .pens .ps{font-size:19px;line-height:1.25}#send .rgt h3{margin-top:14px}
+.nav{position:sticky;bottom:0;z-index:5;display:flex;gap:10px;margin:14px -16px 0;padding:14px 16px calc(12px + env(safe-area-inset-bottom,0px));background:linear-gradient(rgba(18,61,48,0),var(--bg) 26%)}
+.nav .btn{margin:0;flex:1}.nav .bk{flex:0 0 auto;width:auto;padding:0 20px;background:var(--bg)}
+#send .sendbox{background:none;border:0;padding:0;margin:6px 0 0}#send .sendbox .lph{margin-top:22px}#send .tophone{margin:14px 0 0}
+.s4l{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px;margin-top:6px}
+.paper{background:#fbf8f2;color:var(--pen);border-radius:6px;padding:18px 18px 14px;box-shadow:0 12px 26px rgba(0,0,0,.35),inset 0 0 0 6px #fbf8f2,inset 0 0 0 7px rgba(190,150,70,.55);display:grid;gap:10px;font-size:24px;line-height:1.35}
+.pl{display:block}.pl[hidden]{display:none}.paper .cap{display:block;font:500 12px/1.3 Rubik,sans-serif;color:#5b6a63}
+.ln{display:flex;align-items:baseline;gap:.35em;color:#a3202f}.ln>span{flex:none}.ln .lgm+span{flex:1 1 auto;font-size:.8em}
+.paper input[type=text],.paper textarea{font-family:inherit;font-weight:inherit;font-size:1em;line-height:1.35;background:transparent;border:0;border-bottom:2px dotted rgba(31,58,115,.45);border-radius:0;padding:2px 2px 4px;color:inherit}
+.paper input[type=text]{flex:1 1 0;width:0}.paper textarea{display:block;width:100%;min-height:0;resize:none;overflow:hidden;color:var(--pen)}
+.paper ::placeholder{color:#66728c;opacity:.75}
+.paper input:focus,.paper textarea:focus{outline:none;border-bottom:2px solid #a3202f;background:rgba(242,193,78,.2)}
+.paper .count{color:#5b6a63;font:13px Rubik,sans-serif;margin-top:-6px}
+#send .fronts button:active{transform:scale(.97)}
+@media (max-width:899px){
+#send .pens{grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}#send .pens label,#send .pens label:last-child:nth-child(odd){grid-column:auto;position:relative;min-height:48px;padding:4px 2px;justify-content:center;text-align:center;overflow:hidden}
+#send .pens input{position:absolute;opacity:0;width:100%;height:100%;left:0;top:0;cursor:pointer}#send .pens .pn{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}#send .pens .ps{font-size:18px;white-space:nowrap}
+#send .pens label:focus-within{box-shadow:0 0 0 5px rgba(255,255,255,.35)}
+#send .rgt h3{margin:10px 0 6px;font-size:14px;text-align:center}
+.two .nav{position:fixed;left:0;right:0;margin:0;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}.two .nav .btn{max-width:488px}.two .nav{justify-content:center}.two section[data-on="2"]{padding-bottom:70px}}
+@media (max-width:760px){body.adim .bar{display:none}body.adim #send{padding-top:calc(6px + env(safe-area-inset-top,0px))}}
+@media (max-width:899px) and (max-height:720px){#send .rgt #penH{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}#send .pens{margin-top:10px}}
+@media (max-width:350px){#send .pens .ps{font-size:16px}.steps button{font-size:12.5px;gap:4px}.steps i{width:19px;height:19px;font-size:11px}.nav .bk{padding:0 14px}.nav .btn{font-size:16px}}
+@media (min-width:600px) and (max-width:899px) and (max-height:500px){
+  #send[data-s="2"],#send[data-s="4"]{max-width:none}#send[data-s="2"] .two,#send[data-s="4"] .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;align-items:start}
+  .two .nav{position:static;margin:14px 0 0;padding:0;background:none}.two section[data-on="2"]{padding-bottom:0}.steps{margin-bottom:6px}
+}
+@media (min-width:900px){
+  #send{max-width:900px}#send[data-s="2"],#send[data-s="4"]{max-width:1060px}#send[data-s="3"]{max-width:600px}
+  .fronts{grid-template-columns:repeat(5,minmax(0,1fr))}
+  #send[data-s="2"] .two,#send[data-s="4"] .two{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:36px;align-items:start}
+  .steps{max-width:560px;margin:4px auto 18px}.nav{position:static;margin:18px 0 0;padding:0;background:none}
+}
 #rPanel{width:auto;margin:0 0 6px;padding:0;justify-content:flex-start}
 </style>
 </head>
@@ -350,39 +401,20 @@ input[type=email]{width:100%;font:16px Rubik,sans-serif;padding:12px;border-radi
 <div class="bar"><div><div class="tabs lang" role="group" aria-label="Language / Dil"><button id="lnEN" lang="en" aria-pressed="true">English</button><button id="lnTR" lang="tr" aria-pressed="false">Türkçe</button></div>
 <div class="tabs" role="group" aria-label="Ekran" data-ta="aScreen"><button id="t1" aria-pressed="true"><span data-t="tabSend">Gönderen ekranı</span></button><button id="t2" aria-pressed="false"><span data-t="tabRecv">Alıcı ekranı</span></button><button id="t3" aria-pressed="false"><span data-t="tabPanel">Toplu gönderim</span></button></div></div></div>
 
-<main id="send">
+<main id="send" data-s="1">
+<ol class="steps" id="steps" aria-label="Adımlar" data-ta="aSteps">
+<li><button type="button" data-n="1"><i>1</i><span data-t="st1">Kart</span></button></li>
+<li><button type="button" data-n="2"><i>2</i><span data-t="st2">Önizle</span></button></li>
+<li><button type="button" data-n="3"><i>3</i><span data-t="st3">Yaz</span></button></li>
+<li><button type="button" data-n="4"><i>4</i><span data-t="st4">Gönder</span></button></li>
+</ol>
+
+<section data-on="1" aria-labelledby="sh1">
 <h1><span data-t="h1">Hatırlarsın, yılbaşında kart gönderirdik.</span></h1>
 <p class="lead"><span data-t="lead">Sevdiğine eski usul bir yılbaşı kartı gönder. İçinde küçük bir dilek var.</span></p>
-<p class="pnote ok" id="draftNote" role="status" hidden><span data-t="draftNote">Bilgisayarda hazırladığın kart burada. Aşağıdan kontrol et, sonra Kartı gönder'e dokun.</span></p>
-<div class="tophone" id="toPhone">
-<div><b><span data-t="tpH">Kartı telefonundan göndermek daha kolay</span></b><p class="note"><span data-t="tpP">WhatsApp ve hikâye paylaşımı telefonda tek dokunuşla olur. Hazırladığın kart da seninle telefona geçer.</span></p></div>
-<button class="btn alt small" id="tpBtn" type="button" aria-expanded="false" aria-controls="tpBox"><span data-t="tpB">Telefonda aç</span></button>
-<div class="tpbox" id="tpBox" hidden><canvas id="tpQr" role="img" aria-label="QR"></canvas><p class="note" id="tpNote"></p></div>
-</div>
-
-<h2><span data-t="s1">1. Kartın ön yüzünü seç</span></h2>
-<div class="cats" id="cats" role="group" aria-label="Kart türleri" data-ta="aCats"></div>
-<div class="fronts" id="fronts" role="group" aria-label="Kart ön yüzleri" data-ta="aFronts"></div>
-<button class="more" id="moreBtn" aria-expanded="false"></button>
-<label class="chk" id="coverLogoL"><input type="checkbox" id="coverLogo"><span><span data-t="coverLogo">Kapakta Acıbadem logosu olsun</span></span></label>
-
-<h2><span data-t="s2">2. Dileğini seç ya da kendin yaz</span></h2>
-<div class="wishes" id="wishes"></div>
-<label class="field" style="margin-top:10px"><span data-t="ownL">Kendi dileğin</span>
-<textarea id="own" maxlength="120" placeholder="Buraya yazabilirsin..." data-tp="pOwn"></textarea></label>
-<div class="count" id="count">0/120</div>
-<h3 id="penH"><span data-t="penH">Not hangi el yazısıyla yazılsın?</span></h3>
-<div class="pens" id="pens" role="radiogroup" aria-labelledby="penH"></div>
-
-<h2><span data-t="s3">3. Kime, kimden?</span></h2>
 <div class="seg" id="segK" role="radiogroup" aria-label="Gönderen" data-ta="aSender">
 <label><input type="radio" name="k" id="k0" value="0" checked><span><span data-t="kPerson">Gönderen: kişi</span></span></label>
 <label><input type="radio" name="k" id="k1" value="1"><span><span data-t="kCorp">Gönderen: Acıbadem (kurumsal)</span></span></label>
-</div>
-<div class="row" style="margin-top:10px">
-<label><span data-t="toL">Kime</span><input type="text" id="to" maxlength="24" placeholder="Annem" data-tp="pTo"></label>
-<label id="fromL"><span data-t="fromL">Kimden</span><input type="text" id="from" maxlength="24" placeholder="Elif" data-tp="pFrom"></label>
-<div class="field" id="fromCorp" hidden><span data-t="fromL">Kimden</span><div class="corp" style="margin:0;padding:10px"><div class="who"><span class="lgm" id="lgMini"></span><span><span data-t="org">Acıbadem Sağlık Grubu</span></span></div></div></div>
 </div>
 <div class="corp" id="corpBox" hidden>
 <div><span class="tag"><span data-t="corpTag">Kurumsal mod, taslak</span></span></div>
@@ -390,21 +422,33 @@ input[type=email]{width:100%;font:16px Rubik,sans-serif;padding:12px;border-radi
 <p class="note" style="margin:0"><span data-t="corp2">Kurumsal kartları bir alıcı listesine toplu göndermek için Toplu gönderim panelini kullan: CSV yükle, her alıcıya kişisel link ve e-posta hazırlansın.</span></p>
 <button class="btn alt small corpgo" id="corpGo" type="button"><span data-t="corpGo">Toplu gönderim paneline git</span></button>
 </div>
+<h2 id="sh1" tabindex="-1"><span data-t="s1">Bir kart seç, canlı halini gör</span></h2>
+<div class="cats" id="cats" role="group" aria-label="Kart türleri" data-ta="aCats"></div>
+<div class="fronts" id="fronts" role="group" aria-label="Kart ön yüzleri" data-ta="aFronts"></div>
+<button class="more" id="moreBtn" aria-expanded="false"></button>
+</section>
 
-<h2><span data-t="pvH">Önizleme</span></h2>
+<div class="two" data-on="2 4">
+<div class="lft">
+<div class="shead" data-on="2">
+<button class="arr" id="fPrev" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+<div><h2 id="sh2" tabindex="-1"></h2><p class="note" id="demoN"><span data-t="demoN">Yazılar örnek, birazdan sen yazacaksın.</span></p></div>
+<button class="arr" id="fNext" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+</div>
+<div class="shead" data-on="4"><div><h2 id="sh4" tabindex="-1"><span data-t="s4">Kartın hazır</span></h2><p class="pnote ok" id="draftNote" role="status" hidden><span data-t="draftNote">Bilgisayarda hazırladığın kart burada, göndermeye hazır.</span></p></div></div>
 <div id="pv"></div>
-<div class="ctrls"><button class="btn alt small" id="pvToggle"><span data-t="open">Kartı aç</span></button><button class="btn alt small" id="pvShake" hidden><span data-t="shake">Kar küresini salla</span></button></div>
-<p class="hint" id="pvHint"><span data-t="pxHint">Karta dokun, açılsın. Açılınca içindeki hayvanlara, ışıklara ve gökyüzüne de dokunabilirsin. Melodiyi ve sesleri kartın altındaki düğmeyle kapatabilirsin.</span></p>
-
-<button class="btn main" id="sendBtn"><span data-t="send">Kartı gönder</span></button>
-<div class="sendbox" id="sendbox" hidden>
-<p class="lph"><b><span data-t="lpH">Alıcının telefonunda böyle görünür</span></b></p>
-<div class="lp"><div class="lpb">
-<div class="lpc"><canvas id="lpImg" width="600" height="315" aria-hidden="true"></canvas><div class="lpt"><b id="lpT"></b><span id="lpD"></span><i id="lpHost"></i></div></div>
-<p class="lpm"><span id="waText"></span><span class="lpu" id="lpUrl"></span></p>
-</div></div>
-<p class="note"><span data-t="lpNote">Link WhatsApp, iMessage, Telegram gibi uygulamalarda bu mühürlü zarfla görünür; kartın ön yüzü sürpriz kalır.</span></p>
-<p class="note"><span data-t="linkNote">Kartın içeriği linkin içinde taşınır, hiçbir sunucuda saklanmaz.</span></p>
+<div class="ctrls" id="pvCtr"><button class="btn alt small" id="pvToggle"><span data-t="open">Kartı aç</span></button><button class="btn alt small" id="pvShake" hidden><span data-t="shakeS">Salla</span></button></div>
+</div>
+<div class="rgt">
+<section data-on="2" aria-labelledby="penH">
+<h3 id="penH"><span data-t="penH">El yazısını seç</span></h3>
+<div class="pens" id="pens" role="radiogroup" aria-labelledby="penH"></div>
+<label class="chk" id="coverLogoL"><input type="checkbox" id="coverLogo"><span><span data-t="coverLogo">Kapakta Acıbadem logosu olsun</span></span></label>
+<p class="hint" id="pvHint"><span data-t="pxHint">Karta dokun, içindekiler canlansın.</span></p>
+<div class="nav"><button class="btn alt bk" type="button" data-to="1"><span data-t="bk1">Kartlar</span></button><button class="btn main" id="useBtn" type="button"><span data-t="next2">Bu kartla devam et</span></button></div>
+</section>
+<section data-on="4" aria-labelledby="sh4">
+<div class="sendbox" id="sendbox">
 <a class="btn main" id="waBtn" href="#" target="_blank" rel="noopener"><span data-t="wa">WhatsApp'ta gönder</span></a>
 <button class="btn alt" id="nsBtn" type="button" hidden><span data-t="nsBtn">Diğer uygulamalarla paylaş</span></button>
 <div class="sgrid">
@@ -421,8 +465,38 @@ input[type=email]{width:100%;font:16px Rubik,sans-serif;padding:12px;border-radi
 <button class="linkbtn lt" id="mOwn" type="button"><span data-t="mOwn">Kendi e-posta uygulamamı kullan</span></button>
 </form>
 <div class="qr" id="qrBox" hidden><canvas id="qrCv" role="img" aria-label="QR"></canvas><p class="note" id="qrNote"></p></div>
-<button class="btn alt" id="seeBtn" type="button"><span data-t="see">Alıcı ne görecek?</span></button>
+<div class="s4l"><button class="linkbtn lt" type="button" data-to="3"><span data-t="edit">Yazıyı değiştir</span></button><button class="linkbtn lt" id="newBtn" type="button"><span data-t="newC">Yeni bir kart hazırla</span></button></div>
+<div class="tophone" id="toPhone">
+<div><b><span data-t="tpH">Kartı telefonundan göndermek daha kolay</span></b><p class="note"><span data-t="tpP">WhatsApp ve hikâye paylaşımı telefonda tek dokunuşla olur. Hazırladığın kart da seninle telefona geçer.</span></p></div>
+<button class="btn alt small" id="tpBtn" type="button" aria-expanded="false" aria-controls="tpBox"><span data-t="tpB">Telefonda aç</span></button>
+<div class="tpbox" id="tpBox" hidden><canvas id="tpQr" role="img" aria-label="QR"></canvas><p class="note" id="tpNote"></p></div>
 </div>
+<p class="lph"><b><span data-t="lpH">Alıcının telefonunda böyle görünür</span></b></p>
+<div class="lp"><div class="lpb">
+<div class="lpc"><canvas id="lpImg" width="600" height="315" aria-hidden="true"></canvas><div class="lpt"><b id="lpT"></b><span id="lpD"></span><i id="lpHost"></i></div></div>
+<p class="lpm"><span id="waText"></span><span class="lpu" id="lpUrl"></span></p>
+</div></div>
+<button class="btn alt" id="seeBtn" type="button"><span data-t="see">Alıcı ne görecek?</span></button>
+<p class="note"><span data-t="lpNote">Link WhatsApp, iMessage, Telegram gibi uygulamalarda bu mühürlü zarfla görünür; kartın ön yüzü sürpriz kalır.</span></p>
+<p class="note"><span data-t="linkNote">Kartın içeriği linkin içinde taşınır, hiçbir sunucuda saklanmaz.</span></p>
+</div>
+</section>
+</div>
+</div>
+
+<section class="write" data-on="3" aria-labelledby="sh3">
+<h2 id="sh3" tabindex="-1"><span data-t="s3">Notunu kâğıda yaz</span></h2>
+<div class="paper" id="paper">
+<label class="pl"><span class="cap" data-t="toL">Kime</span><span class="ln"><span data-t="dear">Sevgili</span><input type="text" id="to" maxlength="24" placeholder="Annem" data-tp="pTo" autocomplete="off" enterkeyhint="next"></span></label>
+<label class="pl"><span class="cap" data-t="ownL">Dileğin</span><textarea id="own" maxlength="120" rows="2" placeholder="Buraya yazabilirsin..." data-tp="pOwn" enterkeyhint="done"></textarea></label>
+<div class="count" id="count">0/120</div>
+<label class="pl" id="fromL"><span class="cap" data-t="fromL">Kimden</span><span class="ln"><span data-t="love">Sevgiyle,</span><input type="text" id="from" maxlength="24" placeholder="Elif" data-tp="pFrom" autocomplete="off" enterkeyhint="done"></span></label>
+<div class="pl" id="fromCorp" hidden><span class="cap" data-t="fromL">Kimden</span><span class="ln"><span data-t="love">Sevgiyle,</span><span class="lgm" id="lgMini"></span><span data-t="org">Acıbadem Sağlık Grubu</span></span></div>
+</div>
+<h3 id="wiH"><span data-t="rdy">Ya da hazır bir dilek seç</span></h3>
+<div class="wishes" id="wishes" role="radiogroup" aria-labelledby="wiH"></div>
+<div class="nav"><button class="btn alt bk" type="button" data-to="2"><span data-t="bk">Geri</span></button><button class="btn main" id="sendBtn" type="button"><span data-t="make">Kartı oluştur</span></button></div>
+</section>
 <p class="foot"><span data-t="foot">Acıbadem Sağlık Grubu. Bu sayfadaki bilgiler genel bilgilendirme amaçlıdır.</span></p>
 </main>
 
@@ -5204,13 +5278,28 @@ var LANG = {"tr": {"draft": "Taslak, yayında değil. Metin hukuk ve tıbbi onay
   var CT = { all: ['Tümü', 'All'], kure: ['Kar küreleri', 'Snow globes'], kutu: ['Işık kutuları', 'Light boxes'], tiyatro: ['Kâğıt tiyatro', 'Paper theatre'], tren: ['Tren ve kurabiye', 'Trains & cookies'], acb: ['Acıbadem', 'Acıbadem'], hayvan: ['Hayvanlar', 'Animals'], klasik: ['Klasikler', 'Classics'] };
   for (var ck in CT) { T['c_' + ck] = CT[ck][0]; E['c_' + ck] = CT[ck][1]; }
   T.aCats = 'Kart türleri'; E.aCats = 'Card types';
+  T.aSteps = 'Adımlar'; E.aSteps = 'Steps';
+  T.st1 = 'Kart'; E.st1 = 'Card'; T.st2 = 'Önizle'; E.st2 = 'Preview'; T.st3 = 'Yaz'; E.st3 = 'Write'; T.st4 = 'Gönder'; E.st4 = 'Send';
+  T.s1 = 'Bir kart seç, canlı halini gör'; E.s1 = 'Pick a card to see it come alive';
+  T.demoN = 'Yazılar örnek, birazdan sen yazacaksın.'; E.demoN = 'Sample text. You write yours next.';
+  T.s3 = 'Notunu kâğıda yaz'; E.s3 = 'Write your note';
+  T.s4 = 'Kartın hazır'; E.s4 = 'Your card is ready';
+  T.ownL = 'Dileğin'; E.ownL = 'Your wish';
+  T.rdy = 'Ya da hazır bir dilek seç'; E.rdy = 'Or pick a ready-made wish';
+  T.penH = 'El yazısını seç'; E.penH = 'Choose the handwriting';
+  T.penS = 'Sevgi'; E.penS = 'Love';
+  T.shakeS = 'Salla'; E.shakeS = 'Shake';
+  T.bk = 'Geri'; E.bk = 'Back'; T.bk1 = 'Kartlar'; E.bk1 = 'Cards';
+  T.next2 = 'Bu kartla devam et'; E.next2 = 'Use this card'; T.cont = 'Devam et'; E.cont = 'Continue';
+  T.make = 'Kartı oluştur'; E.make = 'Create the card';
+  T.edit = 'Yazıyı değiştir'; E.edit = 'Edit the note'; T.newC = 'Yeni bir kart hazırla'; E.newC = 'Make another card';
+  T.fPrev = 'Önceki kart'; E.fPrev = 'Previous card'; T.fNext = 'Sonraki kart'; E.fNext = 'Next card';
   T.toCard = '← Kartı düzenlemeye dön'; E.toCard = '← Back to editing the card';
   T.mTo = 'Alıcının e-posta adresi'; E.mTo = "Recipient's email address"; T.mGo = 'E-postayla gönder'; E.mGo = 'Send by email';
   T.mWait = 'Gönderiliyor...'; E.mWait = 'Sending...'; T.mOk = 'Kart yola çıktı.'; E.mOk = 'Your card is on its way.';
   T.mBad = 'E-posta adresini kontrol eder misin?'; E.mBad = 'Please check the email address.'; T.mMany = 'Kısa sürede çok kart gönderildi. Biraz sonra yeniden dene ya da linki paylaş.'; E.mMany = 'Too many cards were sent in a short time. Try again later or share the link.';
   T.mErr = 'Gönderilemedi. Linki kopyalayıp kendin gönderebilirsin.'; E.mErr = "It couldn't be sent. You can copy the link and send it yourself."; T.mOwn = 'Kendi e-posta uygulamamı kullan'; E.mOwn = 'Use my own email app';
-  T.pxHint = 'Karta dokun, açılsın. Açılınca içindeki hayvanlara, ışıklara ve gökyüzüne de dokunabilirsin. Melodiyi ve sesleri kartın altındaki düğmeyle kapatabilirsin.';
-  E.pxHint = 'Tap the card to open it. Once it is open, tap the animals, lights and sky inside too. You can turn the tune and sounds off with the button below the card.';
+  T.pxHint = 'Karta dokun, içindekiler canlansın.'; E.pxHint = 'Touch the card to bring it to life.';
   T.pxFail = 'Canlı kartpostal bu cihazda açılamadı, kartın düz bir resmi gösteriliyor.';
   E.pxFail = "The living postcard couldn't start on this device, so a still picture of the card is shown.";
   T.pxLoad = 'Kart hazırlanıyor...'; E.pxLoad = 'Preparing the card...';
@@ -5258,7 +5347,7 @@ var LANG = {"tr": {"draft": "Taslak, yayında değil. Metin hukuk ve tıbbi onay
   T.tpP = 'WhatsApp ve hikâye paylaşımı telefonda tek dokunuşla olur. Hazırladığın kart da seninle telefona geçer.'; E.tpP = 'WhatsApp and story sharing take one tap on a phone. The card you have made comes with you.';
   T.tpB = 'Telefonda aç'; E.tpB = 'Open on my phone';
   T.tpScan = 'Telefonunun kamerasıyla tara. Seçtiğin ön yüz, dilek ve isimler telefonda hazır olur.'; E.tpScan = 'Scan it with your phone camera. Your design, wish and names will be ready on the phone.';
-  T.draftNote = "Bilgisayarda hazırladığın kart burada. Aşağıdan kontrol et, sonra Kartı gönder'e dokun."; E.draftNote = 'The card you made on your computer is here. Check it below, then tap Send the card.';
+  T.draftNote = 'Bilgisayarda hazırladığın kart burada, göndermeye hazır.'; E.draftNote = 'The card you made on your computer is here, ready to send.';
   T.dlSaved = 'Kaydedildi.'; E.dlSaved = 'Saved.';
   T.dlBusy = 'Başka bir kaydetme penceresi açık, biraz sonra yeniden dene.'; E.dlBusy = 'Another save is in progress, try again in a moment.';
   T.dlFail = 'Dosya bu görünümde kaydedilemedi. Kartı tarayıcıda açıp yeniden dene.'; E.dlFail = "The file couldn't be saved in this view. Open the card in a browser and try again.";
@@ -5377,6 +5466,86 @@ function afterToggle() {
   else { $('rOpenBtn').hidden = isOpen(); $('rLead').textContent = isOpen() ? (rc.d ? tr_('rLeadIn') : '') : tr_('rLead'); }
 }
 
+// ---------- Gönderen ekranı: adımlar ----------
+// 1 Kart, 2 Önizle (örnek yazıyla), 3 Yaz, 4 Gönder. Telefonun geri tuşu bir önceki adıma döner.
+var SP = { n: 1, max: 1, d: 0, y: 0, tm: 0, v: 0 };
+try { history.scrollRestoration = 'manual'; } catch (e) {}
+function hs(o) { return Object.assign({}, history.state, { th: 0, gor: 0 }, o); }
+// O adımda kartta görünen yazı: önizlemede boş alanlar örnekle dolar
+function pvShow() {
+  var c = card();
+  if (SP.n === 2) { c.a = c.a || tr_('pTo'); if (!c.k) c.g = c.g || tr_('pFrom'); }
+  show(c, SP.n !== 4);
+}
+function stepUI() {
+  $('send').setAttribute('data-s', SP.n);
+  document.body.classList.toggle('adim', mode === 'send' && SP.n > 1);
+  Array.prototype.forEach.call(document.querySelectorAll('#steps button'), function (b) {
+    var n = +b.dataset.n; b.disabled = n > SP.max || (n > SP.n && SP.n === 1); b.classList.toggle('done', n < SP.n);
+    if (n === SP.n) b.setAttribute('aria-current', 'step'); else b.removeAttribute('aria-current');
+  });
+  $('sh2').textContent = frName(st.f).replace(/^[^:]+: /, '');
+  $('demoN').style.visibility = st.to && (st.from || st.k) ? 'hidden' : '';
+  $('fPrev').setAttribute('aria-label', tr_('fPrev')); $('fNext').setAttribute('aria-label', tr_('fNext'));
+}
+// Kart önce kapağıyla görünür, sonra kendiliğinden açılır
+function autoOpen(ms) {
+  clearTimeout(SP.tm);
+  SP.tm = setTimeout(function () { if (mode === 'send' && (SP.n === 2 || SP.n === 4) && !isOpen()) { setOpen(true); afterToggle(); } }, reduced ? 60 : ms);
+}
+function stepSet(n, quiet) {
+  clearTimeout(SP.tm);
+  if (SP.n === 1 && n !== 1) SP.y = window.scrollY || 0;
+  SP.n = n; SP.max = Math.max(SP.max, n); stepUI();
+  setOpen(false, true);
+  if (n === 1) drawThumbs();
+  if (n === 3) { texts(); ownSync(); }
+  if (n === 2 || n === 4) { pxFit(); pvShow(); autoOpen(n === 2 ? 900 : 700); }
+  if (n === 4) sendReady();
+  afterToggle(); pxKick();
+  window.scrollTo(0, n === 1 ? SP.y : 0);
+  if (!quiet) try { $('sh' + n).focus({ preventScroll: true }); } catch (e) {}
+}
+function stepGo(n) {
+  if (n === SP.n) return;
+  if (n < SP.n) {
+    var k = SP.n - n, from = SP.n;
+    if (SP.d >= k) { SP.d -= k; try { history.go(-k); setTimeout(function () { if (SP.n === from) stepSet(n); }, 450); return; } catch (e) {} }
+    stepSet(n); try { history.replaceState(hs({ adim: n }), ''); } catch (e) {} return;
+  }
+  for (var i = SP.n + 1; i <= n; i++) { try { history.pushState(hs({ adim: i }), ''); SP.d++; } catch (e) {} }
+  if (n === 2) iz('newyear_card_step', { step: 'preview' }); else if (n === 3) iz('newyear_card_step', { step: 'write' });
+  stepSet(n);
+}
+addEventListener('popstate', function (e) {
+  var h = e.state || {}, n = h.adim || 1;
+  if (incoming || mode === 'panel') return;
+  if (mode === 'recv') { if (SP.v && !h.gor) { SP.v = 0; showView('send'); } return; }
+  if (n !== SP.n && n <= SP.max) { if (n < SP.n) SP.d = Math.max(0, Math.min(SP.d, n - 1)); else SP.d = n - 1; stepSet(n); }
+});
+$('steps').addEventListener('click', function (e) { var b = e.target.closest('button'); if (b && !b.disabled) stepGo(+b.dataset.n); });
+Array.prototype.forEach.call(document.querySelectorAll('#send [data-to]'), function (b) { b.addEventListener('click', function () { stepGo(+b.dataset.to); }); });
+$('useBtn').addEventListener('click', function () { stepGo(3); });
+function hop(k) {
+  var o = order(), i = o.indexOf(st.f); st.f = o[(i + k + o.length) % o.length]; if (!st.k) st.fPerson = st.f;
+  auInit(); setOpen(false, true); stepUI(); pxFit(); pvShow(); afterToggle(); autoOpen(900); say(frName(st.f));
+}
+$('fPrev').addEventListener('click', function () { hop(-1); });
+$('fNext').addEventListener('click', function () { hop(1); });
+$('newBtn').addEventListener('click', function () { st.to = ''; $('to').value = ''; $('draftNote').hidden = true; SP.y = 0; stepGo(1); });
+function sendReady() {
+  $('mForm').hidden = true; $('mMsg').hidden = true; $('qrBox').hidden = true; $('qrBtn').setAttribute('aria-expanded', 'false');
+  mailAsk(); lpTexts(); drawLinkPreview(); texts(); if (TP.on) tpDraw();
+}
+// Kâğıttaki dilek alanı: hazır dilek seçilince dolar, değiştirilirse kendi dileği olur
+function ownFit() { var o = $('own'); o.style.height = 'auto'; if (o.scrollHeight) o.style.height = o.scrollHeight + 2 + 'px'; }
+function ownSync() {
+  var o = $('own'), p = PENS[st.y] || PENS[0]; if (document.activeElement !== o) o.value = wish();
+  $('paper').style.fontFamily = p.f; $('paper').style.fontWeight = p.w; $('paper').style.fontSize = Math.max(17, 24 * p.sz).toFixed(1) + 'px';
+  $('count').textContent = o.value.length + '/120'; ownFit();
+}
+if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { if (SP.n === 3) ownFit(); });
+
 // ---------- Gönderen ekranı ----------
 var showAll = false;
 // Vitrin: ilk dokuz kart her türden bir örnek gösterir; numaralar linkte taşındığı için sıraları değişmez
@@ -5410,11 +5579,11 @@ function thumb(i) { var c = mk(300, 200), was = CardArt.coverLogo; CardArt.cover
 var thumbs = {};
 function drawThumbs() {
   drawCats();
-  var box = $('fronts'), o = order(), n = showAll || cat !== 'all' ? o.length : 9;
-  if (!showAll && cat === 'all' && o.indexOf(st.f) >= 9) { o = o.slice(); o.splice(o.indexOf(st.f), 1); o.splice(8, 0, st.f); }
+  var box = $('fronts'), o = order(), ilk = window.matchMedia && matchMedia('(min-width: 900px)').matches ? 10 : 9, n = showAll || cat !== 'all' ? o.length : ilk;
+  if (!showAll && cat === 'all' && o.indexOf(st.f) >= ilk) { o = o.slice(); o.splice(o.indexOf(st.f), 1); o.splice(ilk - 1, 0, st.f); }
   box.innerHTML = '';
   o.slice(0, n).forEach(function (i) {
-    var b = el('button'); b.type = 'button'; b.dataset.i = i; b.setAttribute('aria-pressed', String(i === st.f)); b.setAttribute('aria-label', frName(i));
+    var b = el('button'); b.type = 'button'; b.dataset.i = i; b.setAttribute('aria-pressed', String(SP.max > 1 && i === st.f)); b.setAttribute('aria-label', frName(i));
     b.appendChild(thumbs[i] || (thumbs[i] = thumb(i)));
     var nm = el('span', 'nm'); nm.textContent = frName(i).replace(/^[^:]+: /, ''); b.appendChild(nm); box.appendChild(b);
   });
@@ -5426,10 +5595,10 @@ $('moreBtn').addEventListener('click', function () { showAll = !showAll; drawThu
 function lists() {
 $('wishes').innerHTML = [0, 1, 2].map(function (i) { var w = wishText(i); return '<label><input type="radio" name="w" id="w' + i + '" value="' + i + '"' + (i === st.w && !st.own ? ' checked' : '') + '><span>' + esc(w) + '</span></label>'; }).join('');
 $('pens').innerHTML = PENS.map(function (p, i) { return '<label><input type="radio" name="y" id="y' + i + '" value="' + i + '"' + (i === st.y ? ' checked' : '') + '><span><span class="pn">' + esc(tr_('pen' + i)) + '</span><span class="ps" data-i="' + i + '" style="font-family:' + esc(p.f) + ';font-weight:' + p.w + '"></span></span></label>'; }).join('');
-  penSamples(); if (typeof penOn === 'function') penOn();
+  penSamples(); if (typeof penOn === 'function') penOn(); ownSync();
 }
 lists();
-function penSamples() { var s = wish(); Array.prototype.forEach.call(document.querySelectorAll('#pens .ps'), function (e) { e.textContent = s; }); }
+function penSamples() { var s = innerWidth < 900 ? tr_('penS') : tr_('dear') + ' ' + (st.to || tr_('pTo')) + ','; Array.prototype.forEach.call(document.querySelectorAll('#pens .ps'), function (e) { e.textContent = s; }); }
 var tTimer = 0;
 function waText(to, k) {
   if (k) return (to ? to + ', ' : '') + tr_('waCorp');
@@ -5438,36 +5607,44 @@ function waText(to, k) {
 }
 function waHref() { return 'https://wa.me/?text=' + encodeURIComponent(waText(st.to, st.k) + ' ' + shareUrl(card(), 'whatsapp')); }
 function texts() {
-  $('count').textContent = st.own.length + '/120';
+  ownSync();
   $('waText').textContent = waText(st.to, st.k);
   $('waBtn').href = CANLI ? 'https://wa.me/' : waHref();
   sendTexts();
   penSamples();
-  clearTimeout(tTimer); tTimer = setTimeout(function () { if (mode === 'send') show(card(), true); }, 140);
+  clearTimeout(tTimer); tTimer = setTimeout(function () { if (mode === 'send') pvShow(); }, 140);
 }
 $('fronts').addEventListener('click', function (e) {
   var b = e.target.closest('button'); if (!b) return; st.f = +b.dataset.i; if (!st.k) st.fPerson = st.f;
-  Array.prototype.forEach.call(document.querySelectorAll('#fronts button'), function (x) { x.setAttribute('aria-pressed', String(x === b)); });
-  show(card(), true); afterToggle();
+  auInit(); stepGo(2);
 });
-$('wishes').addEventListener('change', function (e) { st.w = +e.target.value; st.own = ''; $('own').value = ''; texts(); });
-$('own').addEventListener('input', function (e) { st.own = e.target.value; texts(); });
+$('wishes').addEventListener('change', function (e) { st.w = +e.target.value; st.own = ''; texts(); });
+$('own').addEventListener('input', function (e) {
+  var v = e.target.value.replace(/\s*\n\s*/g, ' '), w = -1; if (v !== e.target.value) e.target.value = v;
+  for (var i = 0; i < 3; i++) if (v.trim() === wishText(i)) w = i;
+  if (w >= 0) { st.w = w; st.own = ''; } else st.own = v;
+  for (i = 0; i < 3; i++) $('w' + i).checked = i === w; texts();
+});
+$('own').addEventListener('blur', function () { if (!st.own.trim()) { st.own = ''; $('w' + st.w).checked = true; } setTimeout(ownSync, 0); });
+$('own').addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); $('own').blur(); } });
+$('to').addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); $('own').focus(); } });
+$('from').addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); $('from').blur(); } });
 $('to').addEventListener('input', function (e) { st.to = e.target.value.trim(); texts(); });
 $('from').addEventListener('input', function (e) { st.from = e.target.value.trim(); texts(); });
-$('pens').addEventListener('change', function (e) { st.y = +e.target.value; penOn(); show(card(), true); });
+$('pens').addEventListener('change', function (e) { st.y = +e.target.value; penOn(); pvShow(); if (!isOpen()) autoOpen(120); });
 function penOn() { Array.prototype.forEach.call(document.querySelectorAll('#pens label'), function (l) { var i = l.querySelector('input'); l.classList.toggle('on', !!(i && i.checked)); }); }
 function setCorp(k) {
   st.k = k;
   $('fromL').hidden = !!k; $('fromCorp').hidden = !k; $('corpBox').hidden = !k;
   if (k) { st.f = CORP; } else { st.f = st.fPerson === CORP ? 0 : st.fPerson; }
-  drawThumbs(); texts(); show(card(), true); afterToggle();
+  drawThumbs(); texts(); stepUI(); pvShow(); afterToggle();
   if (SHR2) tpUI();
 }
 $('k0').addEventListener('change', function () { setCorp(0); });
 $('k1').addEventListener('change', function () { setCorp(1); });
 $('lgMini').innerHTML = CardArt.acbSVG('currentColor', true);
 // Kapakta logo (isteğe bağlı; kurumsal kapakta logo zaten var)
-$('coverLogo').addEventListener('change', function (e) { st.l = e.target.checked ? 1 : 0; thumbs = {}; drawThumbs(); show(card(), true); });
+$('coverLogo').addEventListener('change', function (e) { st.l = e.target.checked ? 1 : 0; thumbs = {}; clearTimeout(SP.tm); setOpen(false); pvShow(); afterToggle(); });
 $('pvToggle').addEventListener('click', function () { setOpen(!isOpen()); afterToggle(); });
 $('pvShake').addEventListener('click', shake);
 // Canlıda düğmelerin adresinde kart yazmaz; gerçek adres dokununca açılır
@@ -5495,7 +5672,7 @@ function mailPost(to, tekrar) {
     .then(function (q) { if (q.s === 409 && q.j.jeton && tekrar) { MF.jeton = q.j.jeton; setTimeout(function () { mailPost(to, false); }, 2600); return 'bekle'; } if (q.s === 200 && q.j.tamam) { mMsg('mOk', true); $('mTo').value = ''; iz('newyear_card_send', { method: 'email_server' }); } else mMsg(q.s === 429 ? 'mMany' : q.s === 422 ? 'mBad' : 'mErr'); if (q.j && q.j.jeton) MF.jeton = q.j.jeton; }, function () { mMsg('mErr'); })
     .then(function (v) { if (v === 'bekle') return; MF.busy = false; $('mGo').disabled = false; });
 }
-$('sendBtn').addEventListener('click', function () { iz('newyear_card_ready'); mailAsk(); $('sendbox').hidden = false; lpTexts(); drawLinkPreview(); sendTexts(); $('sendbox').scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'nearest' }); });
+$('sendBtn').addEventListener('click', function () { auInit(); iz('newyear_card_ready'); stepGo(4); });
 $('copyBtn').addEventListener('click', function (e) {
   var b = e.currentTarget.querySelector('span') || e.currentTarget, done = function (t) { b.textContent = t; clearTimeout(b._t); b._t = setTimeout(function () { b.textContent = tr_('copy'); }, 2000); };
   var url = shareUrl(card(), 'link'); iz('newyear_card_send', { method: 'copy' });
@@ -5540,7 +5717,7 @@ function storyBtnUI() { $('rStory').innerHTML = ICON_SHARE + '<span>' + esc(tr_(
 function openSend() {
   pxMount();
   setOpen(false, true); plain = false; $('noteCopy').classList.remove('plain'); fbNote.classList.remove('plain'); $('plainBtn').textContent = tr_('plain');
-  show(card(), true); afterToggle();
+  pvShow(); afterToggle();
 }
 function showView(v) {
   if (typeof TH !== 'undefined' && TH.on) theater(false);
@@ -5551,6 +5728,8 @@ function showView(v) {
   $('t1').setAttribute('aria-pressed', String(v === 'send')); $('t2').setAttribute('aria-pressed', String(v === 'recv')); $('t3').setAttribute('aria-pressed', String(v === 'panel'));
   if (v === 'recv') openRecv(); else if (v === 'panel') openPanel(); else { openSend(); if (SHR2) document.title = PN.title0; }
   if ((location.hash === '#panel') !== (v === 'panel')) { try { history.replaceState(history.state, '', location.pathname + location.search + (v === 'panel' ? '#panel' : '')); } catch (e) {} }
+  if (v === 'send' && SP.v) { SP.v = 0; try { history.back(); } catch (e) {} }
+  stepUI(); if (v === 'send' && SP.n > 1) stepSet(SP.n, true);
   window.scrollTo(0, 0);
 }
 // ---------- Dil ----------
@@ -5561,11 +5740,11 @@ function setLang(l, quiet) {
   Array.prototype.forEach.call(document.querySelectorAll('[data-tp]'), function (e) { e.setAttribute('placeholder', tr_(e.getAttribute('data-tp'))); });
   $('lnEN').setAttribute('aria-pressed', String(lang === 'en')); $('lnTR').setAttribute('aria-pressed', String(lang === 'tr'));
   $('plainBtn').textContent = plain ? tr_('hand') : tr_('plain');
-  if (SHR) { fullUI(); storyBtnUI(); lpTexts(); if (TH.on) thUI(); if (!$('sendbox').hidden) drawLinkPreview(); }
+  if (SHR) { fullUI(); storyBtnUI(); lpTexts(); if (TH.on) thUI(); if (SP.n === 4 && mode === 'send') drawLinkPreview(); stepUI(); }
   thumbs = {};
   if (quiet || !started) return;
   drawThumbs(); lists();
-  if (mode === 'send') { texts(); show(card(), true); }
+  if (mode === 'send') { texts(); pvShow(); }
   else if (mode === 'recv') {
     rc.n = lang; $('rTitle').textContent = recvTitle(rc); show(rc, false);
     if ($('rOpen').classList.contains('on') && !SCR.done && SCR.pct < 0.005) paint(); else if (!SCR.done && SCR.pct >= 0.005) hintPct();
@@ -5578,11 +5757,11 @@ $('lnTR').addEventListener('click', function () { setLang('tr'); });
 setLang(/^tr\b/i.test((navigator.languages && navigator.languages[0]) || navigator.language || '') ? 'tr' : 'en', true);
 $('t1').addEventListener('click', function () { showView('send'); });
 $('t2').addEventListener('click', function () { showView('recv'); });
-$('seeBtn').addEventListener('click', function () { showView('recv'); });
+$('seeBtn').addEventListener('click', function () { try { history.pushState(hs({ adim: SP.n, gor: 1 }), ''); SP.v = 1; } catch (e) {} showView('recv'); });
 $('againBtn').addEventListener('click', function () {
   iz('newyear_card_again', null, rc.f);
   if (incoming) { incoming = null; window.__kartYuk = ''; document.body.classList.remove('incoming'); try { history.replaceState(null, '', location.pathname); } catch (e) {} if (rc.n !== lang) setLang(rc.n); }
-  showView('send');
+  var ust = SP.n; showView('send'); if (ust > 1) setTimeout(function () { SP.y = 0; stepGo(1); }, 160);
 });
 $('rOpenBtn').addEventListener('click', function () { setOpen(true); afterToggle(); try { (PX.on ? pxEl : fbEl).focus({ preventScroll: true }); } catch (e) {} });
 $('rShake').addEventListener('click', shake);
@@ -5882,7 +6061,7 @@ function pxInit(cb) {
           onOpened: function () { opened(); }
         });
         app.ticker.add(function (t) { if (PX.C) PX.C.update(t.deltaMS / 1000); });
-        pxCv.addEventListener('webglcontextlost', function (e) { e.preventDefault(); PX.state = -1; pxOff(); show(mode === 'recv' ? rc : card(), mode !== 'recv'); afterToggle(); });
+        pxCv.addEventListener('webglcontextlost', function (e) { e.preventDefault(); PX.state = -1; pxOff(); (mode === 'recv' ? show(rc, false) : pvShow()); afterToggle(); });
         pxDone(true);
       } catch (e) { if (window.console) console.warn('PixiJS kart başlatılamadı', e); try { app.destroy(); } catch (er) {} PX.C = null; pxDone(false); }
     }, function () { pxDone(false); });
@@ -5898,7 +6077,8 @@ function pxFit() {
     w = pxEl.clientWidth; h = pxEl.clientHeight; if (!w || !h) return;
   } else {
     w = pxEl.clientWidth || (pxEl.parentNode && pxEl.parentNode.clientWidth) || 300; h = Math.round(Math.min(w * 4 / 3, vh() * 0.8, 860));
-    h = Math.max(h, Math.min(w, 320));
+    if (mode === 'send') { var ust, gen = innerWidth >= 900, yatay = !gen && innerWidth >= 600 && vh() < 500, bar = document.querySelector('.bar'); ust = pxEl.getBoundingClientRect().top + (window.scrollY || 0); h = Math.round(yatay ? vh() * 0.68 : Math.min(w * 4 / 3, SP.n === 4 && !gen ? vh() * 0.5 : gen ? vh() - 235 - (bar ? bar.offsetHeight : 0) : vh() - Math.max(110, ust) - (vh() > 720 ? 226 : 200), 760)); }
+    h = Math.max(h, Math.min(w, mode === 'send' ? 230 : 320));
     pxEl.style.height = h + 'px';
   }
   if (PX.C) { PX.C.resize(w, h); PX.app.render(); }
@@ -5950,7 +6130,7 @@ function pxMount() {
     if (!ok) { pxOff(); afterToggle(); return; }
     if (pxEl.hidden) return;
     pxLoad.hidden = true; PX.cur.i = -1; pxFit();
-    show(mode === 'recv' ? rc : card(), mode !== 'recv');
+    (mode === 'recv' ? show(rc, false) : pvShow());
     PX.C.setOpen(isOpen(), true); PX.C.update(0.016); PX.app.render(); pxKick(); afterToggle();
   });
 }
@@ -6235,16 +6415,20 @@ function thUI() {
   $('thShare').innerHTML = ICON_SHARE; $('thShare').setAttribute('aria-label', tr_('story')); $('thShare').hidden = !storyOK();
   var nx = $('thNext');
   if (mode === 'recv') { nx.textContent = tr_('thNext'); nx.hidden = !openedDone; }
-  else { nx.textContent = tr_('send'); nx.hidden = false; }
+  else { nx.textContent = tr_(SP.n === 2 ? 'cont' : 'send'); nx.hidden = false; }
 }
 function thOpened() { clearTimeout(TH.tm); if (mode === 'recv') TH.tm = setTimeout(function () { if (TH.on) thUI(); }, 1800); }
 $('thX').addEventListener('click', function () { theater(false); });
 $('thSnd').addEventListener('click', function () { pxSnd.click(); thUI(); });
 $('thShare').addEventListener('click', function () { sheetOpen(); });
 $('thNext').addEventListener('click', function () {
-  theater(false);
+  var it = TH.pushed; theater(false);
   if (mode === 'recv') setTimeout(function () { $('rOpen').scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'start' }); }, 80);
-  else setTimeout(function () { $('sendBtn').click(); }, 80);
+  else {
+    // geçmişteki sahne kaydı kapanmadan yeni adım eklenmesin
+    var bit = false, son = function () { if (bit) return; bit = true; setTimeout(function () { if (SP.n === 2) stepGo(3); else $('waBtn').scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'center' }); }, 40); };
+    if (it) addEventListener('popstate', son, { once: true }); setTimeout(son, it ? 500 : 60);
+  }
 });
 addEventListener('popstate', function () { if (TH.on) { TH.pushed = false; theater(false); } });
 function fsChange() { if (!fsEl() && TH.on && TH.fs) theater(false); }
@@ -6363,7 +6547,7 @@ function recStory(kind, names, done) {
   function finish(blob) {
     try { PX.app.ticker.remove(frame); } catch (e) {}
     recLayout(false);
-    show(mode === 'recv' ? rc : card(), mode !== 'recv');
+    (mode === 'recv' ? show(rc, false) : pvShow());
     if (img && !wasOpen) { setOpen(false, true); afterToggle(); }
     REC.on = false; done(REC.cancel ? null : blob);
   }
@@ -6454,7 +6638,7 @@ function lpTexts() {
   var m = function (p) { var e = document.querySelector('meta[property="' + p + '"]'); return e ? e.content : ''; };
   $('lpT').textContent = m('og:title'); $('lpD').textContent = m('og:description');
 }
-addEventListener('resize', function () { if (!$('sendbox').hidden) drawLinkPreview(); });
+addEventListener('resize', function () { if (SP.n === 4 && mode === 'send') drawLinkPreview(); if (SP.n === 3) ownFit(); penSamples(); });
 var SHR = true;
 
 // ---------- Dosya kaydetme: claude.ai'de platform izniyle, gerçek adreste tarayıcı indirmesiyle ----------
@@ -6516,7 +6700,7 @@ function applyDraft(o) {
   $('to').value = st.to; $('from').value = st.from; $('own').value = st.own; $('coverLogo').checked = !!st.l;
   $(o.k ? 'k1' : 'k0').checked = true; lists(); thumbs = {};
   setCorp(o.k ? 1 : 0);
-  if (!o.k) { st.f = o.f; drawThumbs(); show(card(), true); }
+  if (!o.k) { st.f = o.f; drawThumbs(); pvShow(); }
   texts(); afterToggle(); window.__kartYuk = '';
   try { history.replaceState(null, '', location.pathname + (CANLI ? location.search : '')); } catch (e) {}
 }
@@ -6964,20 +7148,21 @@ if (window.matchMedia) { var tpMQ = matchMedia('(min-width: 761px) and (pointer:
 var started = false;
 function start() {
   if (started) return; started = true;
-  drawThumbs();
+  drawThumbs(); lists(); stepUI();
   pxMount();
-  show(card(), true); texts(); afterToggle();
+  pvShow(); texts(); afterToggle();
   if (incoming) { document.body.classList.add('incoming'); showView('recv'); }
   else {
     var dr = readDraft();
-    if (dr) { applyDraft(dr); $('draftNote').hidden = false; }
+    if (dr) { applyDraft(dr); $('draftNote').hidden = false; SP.max = 4; stepSet(4, true); try { history.replaceState(hs({ adim: 4 }), '', location.pathname + (CANLI ? location.search : '')); } catch (e) {} }
     else if (location.hash === '#panel' && !CANLI) showView('panel');
+    else if (history.state && history.state.adim) { try { history.replaceState(hs({ adim: 1 }), ''); } catch (e) {} }
   }
   tpUI(); dlNS();
   if (window.visualViewport) visualViewport.addEventListener('resize', function () { layout(); fbDraw(); });
   addEventListener('orientationchange', function () { setTimeout(function () { layout(); fbDraw(); }, 250); });
   if (CANLI) addEventListener('hashchange', function () { if (/#(k|t)=/.test(location.hash)) location.reload(); });
-  window.__card = { encode: encode, decode: decode, clean: clean, setOpen: setOpen, isOpen: isOpen, st: st, show: show, mode: function () { return mode; }, draftUrl: draftUrl };
+  window.__card = { encode: encode, decode: decode, clean: clean, setOpen: setOpen, isOpen: isOpen, st: st, show: show, mode: function () { return mode; }, draftUrl: draftUrl, step: stepGo, stepNo: function () { return SP.n; } };
 }
 var fonts = document.fonts && document.fonts.load ? Promise.all(['700 40px Caveat', '600 40px Caveat', '700 20px Rubik', '500 20px Rubik', '600 30px "Dancing Script"', '700 40px "Dancing Script"', '700 40px "Playfair Display"'].map(function (f) { return document.fonts.load(f, 'Mutlu Yıllar 2027 ğüşıöç İ'); })) : Promise.resolve();
 Promise.race([fonts, new Promise(function (r) { setTimeout(r, 3000); })]).then(start, start);
