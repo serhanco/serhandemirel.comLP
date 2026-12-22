@@ -103,6 +103,14 @@ function metin(array $c, string $link): array {
         $dugme = 'Open your card';
         $alt = ($c['kimden'] ?: 'Someone you know') . ' sent this card from serhandemirel.com/kart. Your email address is not stored.';
     }
+    // Siteye özel metinler (yayin/siteler/*.json "eposta" bölümü); yazılmayanlar yukarıdaki gibi kalır
+    $o = is_file(__DIR__ . '/metin.json') ? (json_decode((string)file_get_contents(__DIR__ . '/metin.json'), true)[$c['dil']] ?? []) : [];
+    $sec = fn(string $ad, string $isimsiz, string $isim, string $yer, string $eski): string => $isim !== '' && isset($o[$ad]) ? str_replace($yer, $isim, $o[$ad]) : ($isim === '' && isset($o[$isimsiz]) ? $o[$isimsiz] : $eski);
+    $konu = $sec('konu', 'konuIsimsiz', $c['kimden'], '{kimden}', $konu);
+    $bas = $sec('baslik', 'baslikIsimsiz', $c['kime'], '{kime}', $bas);
+    $govde = $o['metin'] ?? $govde;
+    $dugme = $o['dugme'] ?? $dugme;
+    $alt = isset($o['alt']) ? str_replace('{kimden}', $c['kimden'] ?: ($tr ? 'Bir tanıdığın' : 'Someone you know'), $o['alt']) : $alt;
     $u = $h($link);
     $html = '<!DOCTYPE html><html lang="' . $c['dil'] . '"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>' . $h($konu) . '</title></head>'
         . '<body style="margin:0;padding:0;background:#f3efe6"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#f3efe6"><tr><td align="center" style="padding:24px 12px">'
