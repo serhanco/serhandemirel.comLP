@@ -1,9 +1,15 @@
 {
  "tr": {
+  "imza": "Bu kartları {ad} hazırladı ve sana mutlu yıllar diliyor.",
+  "imzaAd": "Serhan Demirel",
+  "imzaLink": "https://serhandemirel.com/",
   "cevapBaslik": "{kime}, kartına cevap geldi.",
   "cevapBaslikIsimsiz": "Kartına cevap geldi."
  },
  "en": {
+  "imza": "Made by {ad}, who wishes you a happy New Year.",
+  "imzaAd": "Serhan Demirel",
+  "imzaLink": "https://serhandemirel.com/",
   "cevapBaslik": "{kime}, your card got a reply.",
   "cevapBaslikIsimsiz": "Your card got a reply."
  }

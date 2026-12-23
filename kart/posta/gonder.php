@@ -120,6 +120,14 @@ function metin(array $c, string $link): array {
     $govde = $o['metin'] ?? $govde;
     $dugme = $o['dugme'] ?? $dugme;
     $alt = isset($o['alt']) ? str_replace('{kimden}', $c['kimden'] ?: ($tr ? 'Bir tanıdığın' : 'Someone you know'), $o['alt']) : $alt;
+    // İmza: kartları hazırlayanın adı ve dileği (ayarın "imza" bölümü)
+    $imza = $imzaDuz = '';
+    if (!empty($o['imza']) && !empty($o['imzaAd'])) {
+        $ad = '<span style="font-family:Georgia,serif;font-style:italic;font-size:18px;color:#8a5a1e">' . $h($o['imzaAd']) . '</span>';
+        if (!empty($o['imzaLink'])) $ad = '<a href="' . $h($o['imzaLink']) . '" target="_blank" style="text-decoration:none;color:#8a5a1e">' . $ad . '</a>';
+        $imza = '<tr><td align="center" style="padding:16px 24px 6px;border-top:1px solid #eee6d6;font-family:Arial,sans-serif;font-size:13px;line-height:1.6;color:#33433c">' . str_replace('{ad}', $ad, $h($o['imza'])) . '</td></tr>';
+        $imzaDuz = "\n\n" . str_replace('{ad}', $o['imzaAd'], $o['imza']) . (!empty($o['imzaLink']) ? ' ' . $o['imzaLink'] : '');
+    }
     $u = $h($link);
     $html = '<!DOCTYPE html><html lang="' . $c['dil'] . '"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>' . $h($konu) . '</title></head>'
         . '<body style="margin:0;padding:0;background:#f3efe6"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#f3efe6"><tr><td align="center" style="padding:24px 12px">'
@@ -128,9 +136,9 @@ function metin(array $c, string $link): array {
         . '<tr><td style="padding:26px 24px 8px;font-family:Georgia,serif;font-size:24px;line-height:1.3;color:#123d30">' . $h($bas) . '</td></tr>'
         . '<tr><td style="padding:0 24px 20px;font-family:Arial,sans-serif;font-size:16px;line-height:1.55;color:#33433c">' . $h($govde) . '</td></tr>'
         . '<tr><td align="center" style="padding:0 24px 28px"><a href="' . $u . '" style="display:inline-block;background:#c8262f;color:#ffffff;font-family:Arial,sans-serif;font-size:17px;font-weight:bold;text-decoration:none;padding:14px 30px;border-radius:28px">' . $h($dugme) . '</a></td></tr>'
-        . '<tr><td style="padding:14px 24px 22px;border-top:1px solid #eee6d6;font-family:Arial,sans-serif;font-size:12px;line-height:1.5;color:#6b776f">' . $h($alt) . '</td></tr>'
+        . $imza . '<tr><td' . ($imza ? ' align="center"' : '') . ' style="padding:' . ($imza ? '4px 24px 20px' : '14px 24px 22px;border-top:1px solid #eee6d6') . ';font-family:Arial,sans-serif;font-size:12px;line-height:1.5;color:#6b776f">' . $h($alt) . '</td></tr>'
         . '</table></td></tr></table></body></html>';
-    return ['konu' => $konu, 'html' => $html, 'duz' => $bas . "\n\n" . $govde . "\n\n" . $dugme . ': ' . $link . "\n\n" . $alt . "\n"];
+    return ['konu' => $konu, 'html' => $html, 'duz' => $bas . "\n\n" . $govde . "\n\n" . $dugme . ': ' . $link . $imzaDuz . "\n\n" . $alt . "\n"];
 }
 
 function basAd(string $s): string { return '=?UTF-8?B?' . base64_encode($s) . '?='; }
