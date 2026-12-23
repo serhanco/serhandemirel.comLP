@@ -1,0 +1,5 @@
+# Kart /2027/ adresine taşındı. Soru işaretinden sonrası taşınır; # sonrasını (kartın kendisi) tarayıcı korur.
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteRule ^(.*)$ /2027/$1 [R=301,L]
+</IfModule>

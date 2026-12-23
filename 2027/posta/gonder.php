@@ -7,7 +7,7 @@ declare(strict_types=1);
 ini_set('display_errors', '0');
 mb_internal_encoding('UTF-8');
 
-const KART_ADRES = 'https://serhandemirel.com/kart/';
+const KART_ADRES = 'https://serhandemirel.com/2027/';
 
 function cevap(int $kod, array $v): void {
     http_response_code($kod);
@@ -95,13 +95,13 @@ function metin(array $c, string $link): array {
         $bas = $c['kime'] ? $c['kime'] . ', sana bir yılbaşı kartı var.' : 'Sana bir yılbaşı kartı var.';
         $govde = 'Zarfı açınca eski usul bir kartpostal kısa bir melodiyle açılıyor. İçinde senin için küçük bir dilek var.';
         $dugme = 'Kartını aç';
-        $alt = ($c['kimden'] ?: 'Bir tanıdığın') . ' bu kartı serhandemirel.com/kart sayfasından gönderdi. E-posta adresin saklanmaz.';
+        $alt = ($c['kimden'] ?: 'Bir tanıdığın') . ' bu kartı serhandemirel.com/2027 sayfasından gönderdi. E-posta adresin saklanmaz.';
     } else {
         $konu = $c['kimden'] ? $c['kimden'] . ' sent you a New Year card' : "You've got a New Year card";
         $bas = $c['kime'] ? $c['kime'] . ', you have a New Year card.' : 'You have a New Year card.';
         $govde = "Open the envelope and an old-fashioned postcard unfolds to a short tune. There's a little wish inside for you.";
         $dugme = 'Open your card';
-        $alt = ($c['kimden'] ?: 'Someone you know') . ' sent this card from serhandemirel.com/kart. Your email address is not stored.';
+        $alt = ($c['kimden'] ?: 'Someone you know') . ' sent this card from serhandemirel.com/2027. Your email address is not stored.';
     }
     if ($c['cevap']) {
         if ($c['kimden']) $konu = $tr ? $c['kimden'] . ' kartına cevap verdi' : $c['kimden'] . ' replied to your card';
