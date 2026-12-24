@@ -1250,16 +1250,38 @@ var CardArt = (function () {
   }
   var GBASE = { village: ['#5a1420', '#c8323f'], wave: ['#5a1420', '#c8323f'], sleigh: ['#0b1838', '#24407a'], gifts: ['#0d3a26', '#1d7a52'], gold: ['#071a2b', '#1b4a72'] };
   // 2D kar küresi: (x, y) kaidenin altı. kind: village (varsayılan), wave, sleigh, gifts, gold
-  function globe2D(c, x, y, s, kind) {
+  // Kaidedeki yazı: logonun kendi harfleri. DGS'de simge kürenin içinde değilse o da yazılır; Renewa'da slogan satırı ve ayraç bu boyda okunmadığı için alınmaz
+  // [x, y, en, boy, yollar, kırp]
+  var KYAZI = { 3: [198.7, 20.5, 1210, 133.5], 4: [251, 40, 649, 76] };
+  function kaideYazi(km, tam) {
+    if (km === 1) return (MRK === undefined || MRK === true || (MRK && MRK.logo && ACB.w / ACB.h >= 3)) ? [ACB.x0 || 0, ACB.y0 || 0, ACB.w, ACB.h, ACB.parts] : null;
+    var b = BR[km], q = KYAZI[km]; if (km === 2) return [b.x, b.y, b.w, b.h, b.p.map(function (p) { return p[0]; })];
+    return !q ? null : tam && km === 3 ? [b.x, b.y, b.w, b.h, b.p.map(function (p) { return p[0]; })] : q.concat([[b.p[1][0]], km === 4]);
+  }
+  function tonla(h, k) { var n = parseInt(h.slice(1), 16), f = function (v) { return Math.round(k < 0 ? v * (1 + k) : v + (255 - v) * k); }; return 'rgb(' + f(n >> 16) + ',' + f(n >> 8 & 255) + ',' + f(n & 255) + ')'; }
+  // Geniş kaide: boyunluk, gövde, oyuk isimlik ve kabartma yaldız yazı
+  function kaideCiz(c, y, bc, trim) {
+    var g = lg(c, -43, 0, 43, 0, [[0, bc[0]], [0.5, bc[1]], [1, bc[0]]]), W = 72, H = 11.4, k = Math.min(W / y[2], H / y[3]), w = y[2] * k, h = y[3] * k, m = -12.2;
+    P(c, 'M-34 -21 L34 -21 L30 -25.4 L-30 -25.4Z', g); R(c, -30.4, -25.6, 60.8, 1.3, trim);
+    P(c, 'M-43.6 0 L43.6 0 L39.4 -22 L-39.4 -22Z', g); P(c, 'M-39.4 -22 L39.4 -22 L39.8 -20 L-39.8 -20Z', trim); P(c, 'M-43 -3.4 L43 -3.4 L43.4 -1.3 L-43.4 -1.3Z', trim);
+    P(c, 'M-40.6 -5 L40.6 -5 L38.4 -18.6 L-38.4 -18.6Z', 'rgba(0,0,0,.3)'); c.save(); c.strokeStyle = trim; c.globalAlpha = 0.45; c.lineWidth = 0.5; c.beginPath(); c.moveTo(-40.6, -5); c.lineTo(40.6, -5); c.lineTo(38.4, -18.6); c.lineTo(-38.4, -18.6); c.closePath(); c.stroke(); c.restore();
+    [['rgba(0,0,0,.55)', 0.45], [null, 0]].forEach(function (q) { c.save(); c.translate(-w / 2 - y[0] * k, m - h / 2 - y[1] * k + q[1]); c.scale(k, k); if (y[5]) { c.beginPath(); c.rect(y[0] - 4, y[1] - 4, y[2] + 8, y[3] + 8); c.clip(); } c.fillStyle = q[0] || lg(c, 0, y[1], 0, y[1] + y[3], [[0, tonla(trim, 0.78)], [0.5, tonla(trim, 0.42)], [1, trim]]); y[4].forEach(function (d) { c.fill(acbP(d), 'evenodd'); }); c.restore(); });
+  }
+  function kureMarka(kind, br) { return GBR[kind] || (br > 1 && br) || (/^(village|wave|sleigh|gifts)$/.test(kind) && window.KART_AYAR && window.KART_AYAR.markalar ? +CardArt.coverLogo || 0 : 1); }
+  function kureYazi(kind, br, s) { var km = kureMarka(kind, br); return km && s >= 0.5 ? kaideYazi(km, /^(village|wave|sleigh|gifts)$/.test(kind)) : null; }
+  function globe2D(c, x, y, s, kind, br) {
     kind = kind || 'village';
     var bc = GBASE[kind] || (GOLDS[kind] && GOLDS[kind].base) || GBASE.village, gg = GOLDS[kind] || {};
     c.save(); c.translate(x, y); c.scale(s, s);
     E(c, 0, 4, 46, 7, 'rgba(0,0,0,.25)');
-    P(c, 'M-38 0 L38 0 L32 -22 L-32 -22Z', lg(c, -38, 0, 38, 0, [[0, bc[0]], [0.5, bc[1]], [1, bc[0]]]));
-    R(c, -37, -4.5, 74, 2.2, gg.trim || '#f2c14e'); R(c, -32.5, -21.5, 65, 1.8, gg.trim || '#f2c14e');
-    // kaidenin önünde Acıbadem A sembolü (oran resmî dosyadan); markasız sitede yıldız
-    var km = GBR[kind] || (/^(village|wave|sleigh|gifts)$/.test(kind) && window.KART_AYAR && window.KART_AYAR.markalar ? +CardArt.coverLogo || 0 : 1);
-    if (km > 2) brMark(c, km, 0, -7.2, 11.6, lg(c, 0, 0, 0, 190, [[0, '#fff1c2'], [0.45, '#f2c14e'], [1, '#b8832a']])); else if (!km || !SIMGE) star5(c, 0, -13, 6.4, '#f2c14e', 0); else { acbA(c, 0.5, -6.6, 11.6, 'rgba(0,0,0,.35)'); acbA(c, 0, -7.2, 11.6, lg(c, 0, 1, 69, 73, gg.mark || [[0, '#fff1c2'], [0.45, '#f2c14e'], [1, '#b8832a']])); }
+    // kaidenin önünde markanın yazısı; yazısı olmayan markada ve minik kürede simge, markasız sitede yıldız
+    var km = kureMarka(kind, br), yz = kureYazi(kind, br, s);
+    if (yz) kaideCiz(c, yz, bc, gg.trim || '#f2c14e');
+    else {
+      P(c, 'M-38 0 L38 0 L32 -22 L-32 -22Z', lg(c, -38, 0, 38, 0, [[0, bc[0]], [0.5, bc[1]], [1, bc[0]]]));
+      R(c, -37, -4.5, 74, 2.2, gg.trim || '#f2c14e'); R(c, -32.5, -21.5, 65, 1.8, gg.trim || '#f2c14e');
+    }
+    if (yz) { /* yazı kaidede */ } else if (km > 2) brMark(c, km, 0, -7.2, 11.6, lg(c, 0, 0, 0, 190, [[0, '#fff1c2'], [0.45, '#f2c14e'], [1, '#b8832a']])); else if (!km || !SIMGE) star5(c, 0, -13, 6.4, '#f2c14e', 0); else { acbA(c, 0.5, -6.6, 11.6, 'rgba(0,0,0,.35)'); acbA(c, 0, -7.2, 11.6, lg(c, 0, 1, 69, 73, gg.mark || [[0, '#fff1c2'], [0.45, '#f2c14e'], [1, '#b8832a']])); }
     c.save(); c.beginPath(); c.arc(0, -62, 42, 0, TAU); c.clip();
     c.translate(0, -62); globeInside(c, kind);
     c.restore();
@@ -3511,7 +3533,7 @@ var CardArt = (function () {
     },
     {
       name: 'Karlı sabah, Ataşehir', en: 'Snowy morning in Ataşehir', cat: 'acb', acb: 1, corporate: 1, ribbon: ['#002d74', '#ffffff'], cv: { bg: ['#7fb0d6', '#2f6697'], pat: 'flake', em: 'campus' }, mood: { snow: 'heavy', bok: [0xffffff, 0xbfe3f7, 0xffe0b0] },
-      globe: { d: 0.8, by: 184, s: 0.62, x: 96, kind: 'gold', ord: 1.4 }, globes: [{ d: 0.8, by: 178, s: 0.62, x: 100, kind: 'gold', ord: 1.38 }, { d: 0.9, by: 192, s: 0.42, x: 56, kind: 'velvet', ord: 1.46 }],
+      globe: { d: 0.8, by: 184, s: 0.62, x: 96, kind: 'gold', ord: 1.4 }, globes: [{ d: 0.8, by: 178, s: 0.62, x: 100, kind: 'gold', ord: 1.38 }, { d: 0.9, by: 192, s: 0.42, x: 47, kind: 'velvet', ord: 1.46 }],
       sky: function (c) {
         R(c, 0, 0, 300, 200, lg(c, 0, 0, 0, 170, [[0, '#7fb4dc'], [0.5, '#bfe0f2'], [1, '#fdeedd']]));
         C(c, 236, 40, 70, rg(c, 236, 40, 4, 70, [[0, 'rgba(255,244,214,.9)'], [1, 'rgba(255,244,214,0)']])); C(c, 236, 40, 11, '#fffbe8');
@@ -4656,7 +4678,7 @@ var CardArt = (function () {
     for (var k = 0; k < 120; k++) { c.globalAlpha = 0.3 + r() * 0.5; C(c, r() * 300, r() * 200, 0.4 + r() * 0.6, k % 3 ? '#ffffff' : '#c9dbe8'); }
     c.globalAlpha = 1;
   }
-  return { FRONTS: FRONTS, aycKat: aycKat, XTREE_ORN: XTREE_ORN, sleigh: sleigh, deer: deer, drawCover: drawCover, coverFoil: coverFoil, dioFace: dioFace, drawFloor: drawFloor, LIGHT: LIGHT, foil: foil, FONT_NUM: FONT_NUM, FONT_SCRIPT: FONT_SCRIPT, drawBackdrop: drawBackdrop, drawBase: drawBase, vgAlan: vgAlan, VGP: VGP, cicek: cicek, BR: BR, logolu: function (i) { return (CV[i] || {}).em === 'logo'; }, brLogo: brLogo, brMark: brMark, brSVG: brSVG, CIZIM: CIZIM, A3PAL_EK: A3PAL_EK, trainAtlas: trainAtlas, cookieArt: cookieArt, campus: campus, ribbon: ribbon, rng: rng, globe2D: globe2D, logo: logo, acbLogo: acbLogo, acbA: acbA, acbSVG: acbSVG, ACB: ACB, coverLogo: false, lang: 'en', fontHand: '"Caveat", cursive', fontUI: '"Rubik", sans-serif' };
+  return { FRONTS: FRONTS, aycKat: aycKat, XTREE_ORN: XTREE_ORN, sleigh: sleigh, deer: deer, drawCover: drawCover, coverFoil: coverFoil, dioFace: dioFace, drawFloor: drawFloor, LIGHT: LIGHT, foil: foil, FONT_NUM: FONT_NUM, FONT_SCRIPT: FONT_SCRIPT, drawBackdrop: drawBackdrop, drawBase: drawBase, vgAlan: vgAlan, VGP: VGP, cicek: cicek, BR: BR, logolu: function (i) { return (CV[i] || {}).em === 'logo'; }, brLogo: brLogo, brMark: brMark, brSVG: brSVG, CIZIM: CIZIM, A3PAL_EK: A3PAL_EK, trainAtlas: trainAtlas, cookieArt: cookieArt, campus: campus, ribbon: ribbon, rng: rng, globe2D: globe2D, kureYazi: kureYazi, logo: logo, acbLogo: acbLogo, acbA: acbA, acbSVG: acbSVG, ACB: ACB, coverLogo: false, lang: 'en', fontHand: '"Caveat", cursive', fontUI: '"Rubik", sans-serif' };
 })();
 
 // Kart geometrisi: CSS 3D matrisleri, açılma durumu ve "ekrandan taşmasın" ölçek hesabı.
@@ -5256,7 +5278,7 @@ function makePixiCard(PIXI, app, env) {
   function makeGlobePiece(k, G) {
     G = G || FR[20].globe;
     var s = G.s || 1.36, wu = 96 * s, hu = 112 * s;
-    var gd = G.d, by = G.by || 200 * (0.6 + 0.385 * gd), def = { d: gd, x: G.x || 0, by: by, sc: 0.8 + 0.32 * gd, wu: wu, hu: hu, pz: G.pz, lag: G.lag, draw: function (c, w, h) { Art.globe2D(c, w / 2, h - 8 * s, s, G.kind); } }; if (G.cam) def.cam = { x: wu / 2, y: hu - 70 * s, s: s, a: G.cam === 1 ? 0.62 : G.cam };
+    var gd = G.d, by = G.by || 200 * (0.6 + 0.385 * gd), def = { d: gd, x: G.x || 0, by: by, sc: 0.8 + 0.32 * gd, wu: wu, hu: hu, pz: G.pz, lag: G.lag, draw: function (c, w, h) { Art.globe2D(c, w / 2, h - 8 * s, s, G.kind, FR[front].br); } }; if (G.cam) def.cam = { x: wu / 2, y: hu - 70 * s, s: s, a: G.cam === 1 ? 0.62 : G.cam };
     var p = addPiece(def, k); if (G.ord) p.d = G.ord;
     var cy = -(8 * s) - 62 * s, R = 42 * s, r = rng(91 + k * 7);
     var inner = new PIXI.Container(); p.node.addChild(inner);
@@ -5279,6 +5301,7 @@ function makePixiCard(PIXI, app, env) {
     hl.arc(0, cy, R * 0.8, Math.PI * 1.08, Math.PI * 1.42).stroke({ width: 2.4 * Math.min(1, g.u + 0.2), color: 0xffffff, alpha: 0.75, cap: 'round' });
     hl.arc(0, cy, R * 0.62, Math.PI * 1.15, Math.PI * 1.25).stroke({ width: 1.4 * Math.min(1, g.u + 0.2), color: 0xffffff, alpha: 0.5, cap: 'round' });
     if (gold) for (var g2 = 0; g2 < 9; g2++) { var a2 = r() * TAU, r2 = Math.sqrt(r()) * R * 0.75, sp2 = spr(T.spark, [0xfff1c9, 0xf6d27a, 0xffffff][g2 % 3], true); sp2.x = Math.cos(a2) * r2; sp2.y = cy + Math.sin(a2) * r2 * 0.85; sp2.width = sp2.height = (5 + r() * 6) * (0.4 + 0.6 * g.u); (g2 % 2 ? back : frontC).addChild(sp2); fx.list.push({ type: 'tw', s: sp2, ph: r() * TAU, sp: 1.2 + r() * 2, a: 0.95 }); }
+    if (!reduced && Art.kureYazi(G.kind || 'village', FR[front].br, s)) { g.isik = spr(T.glow, 0xfff3d0, true); g.isik.y = -20.2 * s; g.isik.width = 20 * s; g.isik.height = 17 * s; g.isik.alpha = 0; g.isikT = -1.5 - k * 0.7; g.isikS = s; p.node.addChild(g.isik); }
     globes.push(g); globeP = globes[0];
     return p;
   }
@@ -5293,7 +5316,7 @@ function makePixiCard(PIXI, app, env) {
       g.parts.forEach(function (q) { if (r() < 0.94) { var a = r() * TAU, v = (30 + r() * 190) * pw * u; q.vx += Math.cos(a) * v * 0.8; q.vy -= (50 + r() * 190) * pw * u; if (q.wait > 0) q.wait = 0; q.fly = 1; } });
       g.energy = Math.min(1.5, g.energy + pw); g.dir = r() < 0.5 ? -1 : 1;
       if (g.a3) g.a3.w += (g.a3.w < 0 ? -1 : 1) * 4.5 * pw;
-      if (!reduced) g.jolt = 0.5 * pw;
+      if (!reduced) g.jolt = 0.5 * pw; if (g.isik && g.isikT > 1.4) g.isikT = -0.25;
     });
     if (env.onShake) env.onShake(pw);
     return true;
@@ -5304,6 +5327,7 @@ function makePixiCard(PIXI, app, env) {
       g.energy = Math.max(0, e - dt * (e > 0.6 ? 0.34 : 0.16));
       if (g.jolt > 0) { g.jolt = Math.max(0, g.jolt - dt); g.p.rot = Math.sin(g.jolt * 46) * 0.05 * g.jolt / 0.5; } else if (g.p.rot) g.p.rot = 0;
       if (g.a3) g.a3.step(dt, t);
+      if (g.isik) { g.isikT += dt; if (g.isikT > 7.5) g.isikT = 0; var iu = g.isikT / 1.3, ia = iu > 0 && iu < 1; g.isik.visible = ia; if (ia) { g.isik.x = (iu * 2 - 1) * 33 * g.isikS; g.isik.alpha = Math.sin(iu * Math.PI) * 0.62; } }
       var dir = g.dir || 1, kv = 1 - Math.exp(-dt * 1.9), kh = Math.exp(-dt * 1.5);
       g.parts.forEach(function (q) {
         var fl = floorAt(g, q);
@@ -6751,7 +6775,7 @@ function makePixiCard(PIXI, app, env) {
 
   applyCounts();
   return {
-    setFront: setFront, setText: setText, hitap: hitap, satirlar: function () { return { n: SAT.n, y: [0, 1].map(function (k) { return satirY(k, SAT.n); }), l: lines.map(function (l) { return { s: l.text.text, x: l.text.x, w: l.w, b: l.b, size: l.size, k: l.text.scale.x }; }) }; }, setOpen: setOpen, update: update, resize: resize, shake: function () { return shake(1); },
+    setFront: setFront, setText: setText, hitap: hitap, kaideler: function (tek) { var G = globes.filter(function (g) { return Art.kureYazi(g.G.kind || 'village', FR[front].br, g.G.s || 1.36); }), N = G.map(function (g) { return g.p.node; }); pieces.forEach(function (p) { p.node.renderable = !tek || N.indexOf(p.node) >= 0; }); return G.map(function (g) { var s = g.G.s || 1.36, a = g.p.node.toGlobal({ x: -36.5 * s, y: -25.4 * s }), b = g.p.node.toGlobal({ x: 36.5 * s, y: -15 * s }); return [a.x, a.y, b.x - a.x, b.y - a.y]; }); }, satirlar: function () { return { n: SAT.n, y: [0, 1].map(function (k) { return satirY(k, SAT.n); }), l: lines.map(function (l) { return { s: l.text.text, x: l.text.x, w: l.w, b: l.b, size: l.size, k: l.text.scale.x }; }) }; }, setOpen: setOpen, update: update, resize: resize, shake: function () { return shake(1); },
     hasGlobe: function () { return !!globeP; }, isOpen: function () { return st.target === 1; }, progress: function () { return st.u; },
     writing: function () { return { playing: hw.playing, done: hw.done, lines: lines.map(function (l) { return l.text.text; }) }; },
     down: down, move: move, up: up, hover: hover, leave: leave, setGyro: setGyro, gyroOff: function () { st.gyro = false; },
