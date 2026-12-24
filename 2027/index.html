@@ -422,7 +422,7 @@ body.hosed{overflow:hidden}
 @keyframes buyu{0%,100%{transform:scale(.72)}50%{transform:scale(1.12)}}
 /* zarf ekranında ses hatırlatması */
 .gses{display:inline-flex;align-items:center;gap:10px;margin:16px 0 0;padding:7px 16px 7px 9px;border-radius:24px;background:rgba(242,193,78,.14);border:1px solid rgba(242,193,78,.6);color:#ffe9b8;font-size:15px;line-height:1.25;text-align:left;transition:opacity .3s}
-.gses svg{width:28px;height:28px}.gate.go .gses{opacity:0}
+.gses svg{width:28px;height:28px}.gate.go .gses{opacity:0}.gses.kapali{cursor:pointer;border-style:dashed;min-height:44px}.gses.kapali .d1,.gses.kapali .d2{display:none}
 /* ---------- Tam ekran düğmesi: destek varsa ve kapalıysa görünür ---------- */
 .fsb{display:none}
 body.fsyok .fsb{display:grid}
@@ -6850,6 +6850,7 @@ var LANG = {"tr": {"draft": "Taslak, yayında değil. Metin hukuk ve tıbbi onay
   T.hosH = 'Sevdiğine bir yılbaşı kartı'; E.hosH = 'A New Year card for someone you love'; T.hosB = 'Başla'; E.hosB = 'Start';
   T.dilx = 'English'; E.dilx = 'Türkçe';
   T.gSes = 'Müziği var, sesini aç'; E.gSes = 'It has music, turn your sound up';
+  T.gSesK = 'Müzik kapalı, açmak için dokun'; E.gSesK = 'Music is off, tap to turn it on';
   T.gSesI = 'Müziği var: sesini aç, sessiz modu kapat'; E.gSesI = 'It has music: sound up, silent mode off';
   T.balSes = 'Müziği duyuyor musun? Sesini aç'; E.balSes = 'Can you hear the music? Turn it up';
   T.balIph = 'Müzik çalıyor: sesini aç, sessiz modu kapat'; E.balIph = 'Music is on: sound up, silent mode off';
@@ -6954,7 +6955,6 @@ var incoming = readIncoming();
 if (incoming) { document.body.classList.add('incoming'); $('send').hidden = true; }
 if (KA.kazi === false) document.body.classList.add('kazsiz');
 if (KA.kazi && !KA.kazi.link) $('cuBtn').hidden = true; else if (KA.kazi && typeof KA.kazi.link === 'string') { $('cuBtn').href = KA.kazi.link; } else if (KA.kazi === false) $('cuBtn').hidden = true;
-if (/iPhone|iPod/.test(navigator.userAgent)) $('gSes').setAttribute('data-t', 'gSesI');
 
 var reducedMQ = window.matchMedia ? matchMedia('(prefers-reduced-motion: reduce)') : { matches: false };
 var reduced = reducedMQ.matches;
@@ -6987,7 +6987,7 @@ function setOpen(v, instant) {
   if (!v) openedDone = false;
   if (PX.on && PX.C) pxSetOpen(v, instant);
   else if (PX.on) { /* sahne hazırlanıyor: hazır olunca durum aktarılır */ }
-  else fbDraw();
+  else { fbDraw(); if (v && !instant) melodyPlay(); else if (!v) melodyStop(); }
   label();
   // Canlı kartpostal açılışını bitirince opened() kendisi çağrılır; düz resimde ve anında açılışta hemen
   if (v && (instant || reduced || !PX.on || !PX.C)) opened();
@@ -7346,7 +7346,7 @@ function opened() {
   if (mode === 'recv') {
     if (incoming) iz('newyear_card_open', null, rc.f);
     say(tr_('opened') + ' ' + (rc.a ? tr_('dear') + ' ' + rc.a + ', ' : '') + rc.d + (rc.k ? ' ' + tr_('love') + ' ' + org() : rc.g ? ' ' + tr_('love') + ' ' + rc.g : ''));
-    if (FR[rc.f].globe) { $('globeHint').hidden = false; $('rShake').hidden = false; }
+    if (FR[rc.f].globe && PX.on) { $('globeHint').hidden = false; $('rShake').hidden = false; }
     $('plainBtn').hidden = false; noteCopy(); $('rStory').hidden = !storyOK(); $('rPay').hidden = !storyOK(); thOpened(); setTimeout(function () { if (mode === 'recv' && isOpen() && !REC.on) tileArt(); }, 3200); if (KA.kazi === false) $('after').classList.add('on');
     if (!$('rOpen').classList.contains('on')) { $('rOpen').classList.add('on'); paint(); }
   } else say(tr_('opened'));
@@ -7536,7 +7536,9 @@ if (reducedMQ.addEventListener) reducedMQ.addEventListener('change', function ()
 // ---------- Canlı kartpostal görünümü (PixiJS) ve melodi ----------
 // PixiJS sayfa açılınca yüklenir. Yüklenemezse ya da cihazda WebGL yoksa kartın düz bir resmi gösterilir.
 var PX = { on: false, state: 0, C: null, app: null, cur: { i: -1, l: -1, n: '' }, q: [], muted: false, vis: true, started: false };
-try { PX.muted = localStorage.getItem('kartMelodi') === '0'; } catch (e) {}
+// Müziği kapatma seçimi: kart hazırlayanınki telefonda, gelen karttaki yalnız o sekmede kalır; yeni açılan link müzikle başlar
+function sesDepo() { return incoming ? sessionStorage : localStorage; }
+try { PX.muted = sesDepo().getItem('kartMelodi') === '0'; } catch (e) {}
 var pxEl = el('div', 'pxstage'); pxEl.hidden = true; pxEl.tabIndex = 0; pxEl.setAttribute('role', 'group');
 var pxCv = document.createElement('canvas'); pxCv.className = 'pxcv'; pxEl.appendChild(pxCv);
 var pxLoad = el('div', 'loading'); pxEl.appendChild(pxLoad);
@@ -7549,15 +7551,35 @@ function pxSndUI() {
 }
 pxSnd.addEventListener('click', function (e) {
   e.stopPropagation();
-  PX.muted = !PX.muted; try { localStorage.setItem('kartMelodi', PX.muted ? '0' : '1'); } catch (er) {}
+  PX.muted = !PX.muted; try { sesDepo().setItem('kartMelodi', PX.muted ? '0' : '1'); } catch (er) {}
   pxSndUI();
-  if (PX.muted) melodyStop(); else if (isOpen()) { auInit(); melodyPlay(0.05); }
+  if (PX.muted) { melodyStop(); sesOturum(false); } else if (isOpen()) { auInit(); melodyPlay(0.05); }
 });
 
 // ---------- Müzik kutusu: WebAudio ile küçük bir vals ----------
 var AU = { ctx: null, bus: null, send: null, cur: null, plays: 0 };
+// iPhone'da WebAudio telefon sessizdeyken hiç duyulmaz. Yeni iOS'ta sayfanın sesi "müzik" sayılsın diye oturum türü verilir,
+// eskisinde aynı işi arkada dönen sessiz bir ses dosyası görür
+var IOS = /iPhone|iPod|iPad/.test(navigator.userAgent) || (/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1), SESO = null;
+function sesOturum(ac) {
+  try { if (navigator.audioSession) { var tur = ac ? 'playback' : 'auto'; if (navigator.audioSession.type !== tur) navigator.audioSession.type = tur; return; } } catch (e) {}
+  if (!IOS || (!ac && !SESO)) return;
+  try {
+    if (!ac) { SESO.pause(); return; }
+    if (!SESO) {
+      var n = 4000, b = 'RIFF' + dw(36 + n) + 'WAVEfmt ' + dw(16) + '\x01\0\x01\0' + dw(8000) + dw(8000) + '\x01\0\x08\0data' + dw(n) + new Array(n + 1).join('\x80');
+      SESO = document.createElement('audio'); SESO.src = 'data:audio/wav;base64,' + btoa(b); SESO.loop = true; SESO.setAttribute('playsinline', ''); SESO.setAttribute('x-webkit-airplay', 'deny'); SESO.disableRemotePlayback = true;
+    }
+    if (SESO.paused) { var p = SESO.play(); if (p && p.catch) p.catch(function () {}); }
+  } catch (e) {}
+  function dw(v) { return String.fromCharCode(v & 255, v >> 8 & 255, v >> 16 & 255, v >> 24 & 255); }
+}
+// Safari sesi askıya alabilir ya da araya giren bir arama yüzünden kesebilir ("interrupted"); ikisinde de yeniden açılır
+function auAc() { try { var p = AU.ctx.resume(); if (p && p.catch) p.catch(function () {}); } catch (e) {} }
+function auSus() { return !!AU.ctx && AU.ctx.state !== 'running'; }
 function auInit() {
-  if (AU.ctx) { if (AU.ctx.state === 'suspended') { try { AU.ctx.resume(); } catch (e) {} } return AU.ctx; }
+  if (!PX.muted) sesOturum(true);
+  if (AU.ctx && AU.ctx.state !== 'closed') { if (auSus()) auAc(); return AU.ctx; }
   var AC = window.AudioContext || window.webkitAudioContext; if (!AC) return null;
   try {
     var c = new AC(), comp = c.createDynamicsCompressor(), master = c.createGain();
@@ -7566,11 +7588,13 @@ function auInit() {
     var dly = c.createDelay(1), fb = c.createGain(), lp = c.createBiquadFilter(), wet = c.createGain(), send = c.createGain();
     dly.delayTime.value = 0.27; fb.gain.value = 0.28; lp.type = 'lowpass'; lp.frequency.value = 3500; wet.gain.value = 0.25; send.gain.value = 1;
     send.connect(dly); dly.connect(lp); lp.connect(fb); fb.connect(dly); lp.connect(wet); wet.connect(master);
-    AU.ctx = c; AU.bus = master; AU.send = send; AU.comp = comp;
-    if (c.state === 'suspended') c.resume();
+    AU.ctx = c; AU.bus = master; AU.send = send; AU.comp = comp; c.onstatechange = function () { if (AU.ctx === c && c.state === 'running' && !PX.muted) { sesKapat(); $('thSnd').classList.remove('nabiz'); } };
+    if (auSus()) auAc();
   } catch (e) { AU.ctx = null; }
   return AU.ctx;
 }
+// Tarayıcı sesi ilk seferde açmadıysa sonraki ilk dokunuş açar; bekleyen melodi oradan başlar
+['touchend', 'pointerup', 'click', 'keydown'].forEach(function (n) { document.addEventListener(n, function () { if (auSus() && !PX.muted) auInit(); }, { capture: true, passive: true }); });
 function midi(n) { return 440 * Math.pow(2, (n - 69) / 12); }
 // Müzik kutusu dili: temel + metalik üst sesler, hızlı vuruş, uzun sönüş
 function tine(out, f, t0, dur, vol) {
@@ -7595,7 +7619,7 @@ function melodyStop() {
   setTimeout(function () { try { p.g.disconnect(); } catch (e) {} }, 600);
 }
 function melodyPlay(delay) {
-  if (PX.muted || !PX.on) return;
+  if (PX.muted) return;
   var c = auInit(); if (!c) return;
   melodyStop();
   var i = cur.i >= 0 ? cur.i : 0, tr = MEL_T[i] || 0, b = MEL_B[i] || 0.3;
@@ -7609,7 +7633,7 @@ function melodyPlay(delay) {
   AU.cur = { g: g, end: t + 2.5 }; AU.plays++;
 }
 function chime() {
-  if (PX.muted || !PX.on) return; var c = auInit(); if (!c) return;
+  if (PX.muted) return; var c = auInit(); if (!c) return;
   var tr = MEL_T[cur.i] || 0, pent = [84, 86, 88, 91, 93, 96, 98, 100], t = c.currentTime + 0.02, g = c.createGain(); g.gain.value = 1; g.connect(AU.bus); g.connect(AU.send);
   for (var k = 0; k < 6; k++) tine(g, midi(pent[Math.floor(Math.random() * pent.length)] + tr), t + k * 0.07 + Math.random() * 0.03, 1.1, 0.06);
   setTimeout(function () { try { g.disconnect(); } catch (e) {} }, 3000);
@@ -7681,7 +7705,7 @@ var SFX = (function () {
     twinkle: function (c, o, t) { var pent = [88, 91, 93, 96, 98, 100]; for (var k = 0; k < 4; k++) tine(o, midi(pent[Math.floor(Math.random() * pent.length)]), t + k * 0.06, 0.9, 0.05); }
   };
   var play = function (name, i) {
-    if (PX.muted || !PX.on) return; var c = auInit(); if (!c || !P[name]) return;
+    if (PX.muted) return; var c = auInit(); if (!c || !P[name]) return;
     var now = c.currentTime; if (lastT[name] && now - lastT[name] < 0.12) return; lastT[name] = now;
     var wet = /hediye|zil|yildiz|cam|isik|kalp|altin|whistle|toy|tinkle|twinkle|bells|midnight|tram|aurora|jolly|jingle/.test(name);
     try { P[name](c, out(c, wet, name), now + 0.01); } catch (e) { if (window.console) console.warn('ses efekti çalınamadı', name, e); }
@@ -7766,7 +7790,7 @@ function pxKick() {
   if (run && !PX.started) { PX.app.ticker.start(); PX.started = true; }
   else if (!run && PX.started) { PX.app.ticker.stop(); PX.started = false; }
 }
-document.addEventListener('visibilitychange', function () { pxKick(); if (document.hidden) melodyStop(); });
+document.addEventListener('visibilitychange', function () { pxKick(); if (document.hidden) { melodyStop(); if (!REC.on) sesOturum(false); } else if (AU.ctx && !PX.muted) auInit(); });
 if (window.IntersectionObserver) new IntersectionObserver(function (e) { PX.vis = e[0].isIntersecting; pxKick(); }).observe(pxEl);
 if (window.ResizeObserver) new ResizeObserver(function () { pxFit(); }).observe(pxEl); else addEventListener('resize', pxFit);
 function pxPos(e) { var r = pxCv.getBoundingClientRect(); return PX.C.toLogical(e.clientX - r.left, e.clientY - r.top); }
@@ -7790,8 +7814,8 @@ function pxHints() {
 }
 // PixiJS başlayamadıysa: düz resim
 function pxOff() {
-  PX.on = false; pxEl.hidden = true; pxSnd.hidden = true; pxFull.hidden = true; if (TH.on) theater(false); melodyStop(); pxKick();
-  var host = $(mode === 'recv' ? 'rv' : 'pv'); if (fbEl.parentNode !== host) host.appendChild(fbEl);
+  PX.on = false; pxEl.hidden = true; pxFull.hidden = true; if (TH.on) theater(false); if (!isOpen()) melodyStop(); pxKick();
+  var host = $(mode === 'recv' ? 'rv' : 'pv'), ctr = host.nextElementSibling; if (ctr && pxSnd.parentNode !== ctr) ctr.appendChild(pxSnd); pxSnd.hidden = false; pxSndUI(); if (fbEl.parentNode !== host) host.appendChild(fbEl);
   fbEl.hidden = false; pxHints(); fbDraw();
 }
 function pxMount() {
@@ -8039,11 +8063,15 @@ function gateShow() {
 }
 function gateInert(on) { ['send', 'recv'].forEach(function (id) { var e = $(id); if (on) e.setAttribute('inert', ''); else e.removeAttribute('inert'); }); var b = document.querySelector('.bar'); if (b) { if (on) b.setAttribute('inert', ''); else b.removeAttribute('inert'); } }
 function gateHide() { GT.tm.forEach(clearTimeout); GT.tm = []; GT.on = false; GT.busy = false; $('gate').hidden = true; if (KAR.el === $('gate')) KAR.dur(); document.body.classList.remove('gated'); gateInert(false); }
+var SESI = /iPhone|iPod/.test(navigator.userAgent) && !navigator.audioSession; // eski iOS: sessiz anahtarı yine de kısabilir
+function gSesYaz() { var e = $('gSes'), p = e.parentNode; e.setAttribute('data-t', PX.muted ? 'gSesK' : SESI ? 'gSesI' : 'gSes'); e.textContent = tr_(e.getAttribute('data-t')); p.classList.toggle('kapali', PX.muted); if (PX.muted) { p.setAttribute('role', 'button'); p.tabIndex = 0; } else { p.removeAttribute('role'); p.removeAttribute('tabindex'); } }
+function gSesAc(e) { if (!PX.muted) return; e.stopPropagation(); e.preventDefault(); pxSnd.click(); auInit(); SFX('zil'); gSesYaz(); }
+document.querySelector('.gses').addEventListener('click', gSesAc); document.querySelector('.gses').addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') gSesAc(e); });
 function whenReady(cb) { var n = 0; (function w() { if (PX.C || PX.state === -1 || !PX.on || n++ > 40) cb(); else setTimeout(w, 150); })(); }
 function wantTheater() { return PX.on && PX.state !== -1 && !!(fsEl() || window.matchMedia && matchMedia('(max-width: 760px), (pointer: coarse)').matches); }
 function gateOpen() {
   if (!GT.on || GT.busy) return; GT.busy = true;
-  fsGo(); auInit(); SFX('seal');
+  auInit(); SFX('seal'); fsGo();
   var g = $('gate'), e = $('gEnv'), k = reduced ? 0.2 : 1;
   function at(ms, fn) { GT.tm.push(setTimeout(fn, ms * k)); }
   g.classList.add('go'); e.classList.add('crack');
@@ -8325,7 +8353,8 @@ $('recX').addEventListener('click', function () { REC.cancel = true; });
 $('rStory').addEventListener('click', function () { sheetOpen(); });
 // ---------- Karşılama, tam ekran, ses hatırlatması ----------
 if (KA.elYazisi > 0 && KA.elYazisi < PENS.length) st.y = KA.elYazisi;
-if (KA.ses && KA.ses.acik === false) { try { if (localStorage.getItem('kartMelodi') === null) PX.muted = true; } catch (e) { PX.muted = true; } }
+if (KA.ses && KA.ses.acik === false) { try { if (sesDepo().getItem('kartMelodi') === null) PX.muted = true; } catch (e) { PX.muted = true; } }
+gSesYaz();
 // Hazır gönderen adı: gönderen değiştirmediyse dille birlikte değişir
 function hazirAd() { var h = KA.hazirKimden; if (!h || incoming || st.c) return; if (!st.from || st.from === h.tr || st.from === h.en) { st.from = String(h[lang] || '').slice(0, 24); $('from').value = st.from; } }
 // Kartın arkası da kartın markasını taşır: kaplamadaki simge, kazınca çıkan dilek ve düğme (yalnız Acıbadem dışındaki markalarda)
@@ -8339,7 +8368,7 @@ function kaziLink() {
 function kzSimge(x, y, h, f) { var n = kzM(rc); if (n > 2) CardArt.brMark(ctx, n, x, y, h, f); else CardArt.acbA(ctx, x, y, h, f); }
 if (Array.isArray(KA.kanallar)) { var KNL = { whatsapp: 'waBtn', eposta: 'mailBtn', link: 'copyBtn', qr: 'qrBtn', hikaye: 'storyBtn', diger: 'nsBtn' }; for (var kn in KNL) if (KA.kanallar.indexOf(kn) < 0) $(KNL[kn]).hidden = true; }
 hazirAd(); kaziLink();
-var IPH = /iPhone|iPod/.test(navigator.userAgent), FSK = !!(document.fullscreenEnabled || document.webkitFullscreenEnabled) && KA.tamEkran !== false;
+var FSK = !!(document.fullscreenEnabled || document.webkitFullscreenEnabled) && KA.tamEkran !== false;
 function fsGo() {
   if (!FSK || fsEl() || !TE.on) return;
   var de = document.documentElement, rq = de.requestFullscreen || de.webkitRequestFullscreen; if (!rq) return;
@@ -8588,7 +8617,7 @@ function hosHide(now) {
 }
 function hosGo(l) {
   if (!HOS.on) return;
-  fsGo(); auInit(); SFX('zil'); setTimeout(function () { SFX('twinkle'); }, 160);
+  auInit(); SFX('zil'); fsGo(); setTimeout(function () { SFX('twinkle'); }, 160);
   setLang(l); if (started) thumbs = {}; drawThumbs();
   try { localStorage.setItem('kartDil', l); } catch (e) {}
   try { history.replaceState(hs({ hos: 1, adim: 0 }), ''); history.pushState(hs({ hos: 0, adim: 1 }), ''); } catch (e) {}
@@ -8626,7 +8655,7 @@ function cvBitir() { if (!st.c) return; st.c = 0; if (st.own === tr_('cvD')) st.
 function cvOneri(f) { var v = order().slice(0, 9), o = v.filter(function (i) { return i !== f && !brNo(i); }), k = v.indexOf(f), n = o.filter(function (i) { return v.indexOf(i) > k; }); return n.length ? n[0] : o.length ? o[0] : v[0]; }
 function kartaGec(cv) {
   if (CVP.z) return;
-  fsGo(); auInit(); iz(cv ? 'newyear_card_reply' : 'newyear_card_again', null, rc.f);
+  auInit(); fsGo(); iz(cv ? 'newyear_card_reply' : 'newyear_card_again', null, rc.f);
   if (!incoming) { var ust = SP.n; showView('send'); if (ust > 1) setTimeout(function () { SP.y = 0; stepGo(1); }, 160); return; }
   CVP.z = 1;
   var g = rc, yeni = cv ? cvOneri(g.f) : -1, pd = $('perde'), pc = pd.querySelector('canvas'), bit = false, t0 = performance.now();
@@ -8666,8 +8695,8 @@ var BAL = { s: 0, p: 0, seen: false };
 function sesKapat() { clearTimeout(BAL.s); $('sesB').hidden = true; }
 function sesBal() {
   if (mode !== 'recv' || !TH.on) return;
-  var b = $('sesB'); b.innerHTML = ICON_SES + '<span>' + esc(tr_(PX.muted ? 'balAc' : IPH ? 'balIph' : 'balSes')) + '</span>'; b.hidden = false;
-  $('thSnd').classList.toggle('nabiz', PX.muted); clearTimeout(BAL.s); BAL.s = setTimeout(sesKapat, PX.muted ? 14000 : 5600);
+  var b = $('sesB'); b.innerHTML = ICON_SES + '<span>' + esc(tr_(PX.muted || auSus() ? 'balAc' : SESI ? 'balIph' : 'balSes')) + '</span>'; b.hidden = false;
+  var yok = PX.muted || auSus(); $('thSnd').classList.toggle('nabiz', yok); clearTimeout(BAL.s); BAL.s = setTimeout(sesKapat, yok ? 14000 : 5600);
 }
 $('sesB').addEventListener('click', function () { if (PX.muted) { pxSnd.click(); thUI(); } sesKapat(); });
 function payKapat() { clearTimeout(BAL.p); $('payB').hidden = true; }
