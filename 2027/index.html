@@ -5702,7 +5702,7 @@ function makePixiCard(PIXI, app, env) {
     if (fx.cook) fx.cook.forEach(function (c) {
       if (c.delay > 0) { c.delay -= dt; return; }
       if (c.back > 0) { c.back -= dt; c.k = Math.max(0, c.k - dt * 5); if (c.back <= 0) { c.b = 0; c.s.texture = c.tx[0]; c.v = 0; } }
-      else { c.v += ((1 - c.k) * 170 - c.v * 13) * dt; c.k += c.v * dt; }
+      else yay(c, 'k', c, 'v', 1, 170, 13, dt);
       c.wob = Math.max(0, c.wob - dt * 2); c.n.scale.set(Math.max(0, c.k)); c.n.rotation = (c.o.rot || 0) + Math.sin(c.wob * 20) * 0.16 * c.wob;
     });
   }
@@ -5833,6 +5833,8 @@ function makePixiCard(PIXI, app, env) {
     if (fx.yel) fx.yel.forEach(function (q) { q.b = Math.max(0, q.b - dt * 0.35); if (!reduced) q.s.rotation += dt * q.v * (1 + q.b * 6); });
     if (typeof mkStep2 === 'function') mkStep2(dt, t);
   }
+  // Yay adımı: kareler seyrekse (yavaş telefon) hesap küçük parçalara bölünür; bölünmezse parça her karede daha çok fırlar
+  function yay(K, k, V, v, hedef, sert, sonum, dt) { for (var n = Math.ceil(dt / 0.034), h = dt / n; n > 0; n--) { V[v] += ((hedef - K[k]) * sert - V[v] * sonum) * h; K[k] += V[v] * h; } }
   // Dal çiçekleri: dal kalkmaya başlayınca dipten uca açılır, kart kapanınca yeniden gonca olur; hazır açık gelen kartta beklemez
   function dalAdim(dt, t, u) {
     var acik = st.target === 1, hepsi = acik && u >= 1 && !fx.dalBas; if (acik) fx.dalBas = 1; if (!acik && u < 0.24) fx.dalBas = 0;
@@ -5840,7 +5842,7 @@ function makePixiCard(PIXI, app, env) {
     fx.bloom.forEach(function (b) {
       if (hepsi) { b.k = 1; b.v = 0; b.w = 0; } else if (!fx.dalBas) { b.k = 0.16; b.v = 0; b.w = b.w0; b.hizli = 1; }
       else if (b.w > 0) { if (b.p.a > 0.12) b.w -= dt; }
-      else { b.v += ((1 - b.k) * (b.hizli ? 210 : 90) - b.v * (b.hizli ? 17 : 9.5)) * dt; b.k = Math.max(0.05, b.k + b.v * dt); }
+      else { yay(b, 'k', b, 'v', 1, b.hizli ? 210 : 90, b.hizli ? 17 : 9.5, dt); b.k = Math.max(0.05, b.k); }
       b.s.scale.set(b.b * b.k); b.s.rotation = b.rot + Math.sin(t * 1.4 + b.ph) * b.sal * (1 + fx.ruzgar * 5);
     });
   }
@@ -5980,7 +5982,7 @@ function makePixiCard(PIXI, app, env) {
     fx.ayc.forEach(function (a) {
       if (reduced) { aycKoy(a, 0); return; }
       if (a.p.a > 0.12 && a.w > -1) a.w -= dt;
-      if (acik || a.k[0] > 0) [0, 1, 2].forEach(function (n) { if (a.w > -[0.05, 0, 0][n]) return; a.v[n] += ((1 - a.k[n]) * [150, 190, 230][n] * a.hiz * a.hiz - a.v[n] * [14, 15, 17][n] * a.hiz) * dt; a.k[n] = Math.max(0, a.k[n] + a.v[n] * dt); });
+      if (acik || a.k[0] > 0) [0, 1, 2].forEach(function (n) { if (a.w > -[0.05, 0, 0][n]) return; yay(a.k, n, a.v, n, 1, [150, 190, 230][n] * a.hiz * a.hiz, [14, 15, 17][n] * a.hiz, dt); a.k[n] = Math.max(0, a.k[n]); });
       var hx = a.f0[0] + st.tx * 0.2 + Math.sin(t * 0.5 + a.ph) * 0.05, hy = a.f0[1] + st.ty * 0.14 + Math.cos(t * 0.43 + a.ph) * 0.05;
       if (P0) { var c = pc.toLocal(a.p.node.toGlobal(new PIXI.Point(a.x, a.y))), dx = P0.x - c.x, dy = P0.y - c.y, d = Math.hypot(dx, dy) || 1, m = Math.min(1, d / 46) * 0.56; hx = a.f0[0] * 0.35 + dx / d * m; hy = a.f0[1] * 0.35 + dy / d * m; }
       a.f[0] += (hx - a.f[0]) * e; a.f[1] += (hy - a.f[1]) * e; a.sars = Math.max(0, a.sars - dt * 1.5); a.nd.y = a.y + Math.sin(t * 0.9 + a.ph) * 0.35; aycKoy(a, t);
@@ -6529,7 +6531,7 @@ function makePixiCard(PIXI, app, env) {
       pieces.forEach(function (pp) {
         var tgt = st.target && u > 0.32 + pp.lag ? 1 : 0;
         if (reduced) { pp.a = tgt; pp.v = 0; }
-        else if (tgt) { pp.v += ((tgt - pp.a) * 150 - pp.v * 11) * dt; pp.a += pp.v * dt; }
+        else if (tgt) yay(pp, 'a', pp, 'v', tgt, 150, 11, dt);
         else { pp.a = Math.max(0, pp.a - dt * 3.2); pp.v = 0; }
         var a = clamp(pp.a, 0, 1.15), z = (16 + 120 * pp.pz) / A, ay = Math.max(0.02, a);
         var xk = pp.fx === undefined ? 1 : pp.fx; if (pp.fx !== undefined) pp.node.scale.x = pp.sc * xk;
