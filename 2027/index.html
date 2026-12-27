@@ -672,8 +672,6 @@ main>.foot{position:sticky;top:100vh;margin:0;padding-top:16px}
 <section data-on="2" aria-labelledby="penH">
 <h3 id="penH"><span data-t="penH">El yazısını seç</span></h3>
 <div class="pens" id="pens" role="radiogroup" aria-labelledby="penH"></div>
-<label class="chk" id="coverLogoL"><input type="checkbox" id="coverLogo"><span id="coverLogoT">Kapakta marka logosu olsun</span></label>
-<div class="brs" id="lgs" role="radiogroup" aria-label="Kapaktaki logo" data-ta="lgA" hidden></div>
 <p class="hint" id="pvHint"><span data-t="pxHint">Karta dokun, içindekiler canlansın.</span></p>
 <div class="nav"><button class="btn alt bk" type="button" data-to="1"><span data-t="bk1">Kartlar</span></button><button class="btn main" id="useBtn" type="button"><span data-t="next2">Bu kartla devam et</span></button></div>
 </section>
@@ -817,7 +815,6 @@ main>.foot{position:sticky;top:100vh;margin:0;padding-top:16px}
 <label class="field"><span>El yazısı</span><select id="pY"></select></label>
 <label class="field"><span>Varsayılan dil</span><select id="pN"><option value="tr">Türkçe</option><option value="en">English</option></select></label>
 </div>
-<label class="chk"><input type="checkbox" id="pL"><span>Kapakta Acıbadem logosu olsun</span></label>
 
 <h2>3. E-posta</h2>
 <div class="tabs ptl" role="group" aria-label="E-posta dili"><button type="button" id="pTlTr" aria-pressed="true">Türkçe metin</button><button type="button" id="pTlEn" aria-pressed="false">English text</button></div>
@@ -4909,7 +4906,7 @@ var CardArt = (function () {
     for (var k = 0; k < 120; k++) { c.globalAlpha = 0.3 + r() * 0.5; C(c, r() * 300, r() * 200, 0.4 + r() * 0.6, k % 3 ? '#ffffff' : '#c9dbe8'); }
     c.globalAlpha = 1;
   }
-  return { FRONTS: FRONTS, aycKat: aycKat, XTREE_ORN: XTREE_ORN, sleigh: sleigh, deer: deer, drawCover: drawCover, coverFoil: coverFoil, dioFace: dioFace, drawFloor: drawFloor, LIGHT: LIGHT, foil: foil, FONT_NUM: FONT_NUM, FONT_SCRIPT: FONT_SCRIPT, drawBackdrop: drawBackdrop, drawBase: drawBase, vgAlan: vgAlan, VGP: VGP, cicek: cicek, BR: BR, logolu: function (i) { return (CV[i] || {}).em === 'logo'; }, brLogo: brLogo, brMark: brMark, brSVG: brSVG, CIZIM: CIZIM, A3PAL_EK: A3PAL_EK, trainAtlas: trainAtlas, cookieArt: cookieArt, campus: campus, ribbon: ribbon, rng: rng, globe2D: globe2D, SRB: SRB, SRD: SRD, SKY: SKY, SKC: SKC, SRT: SRT, SRISIK: SRISIK, srhCiz: srhCiz, srhNota: srhNota, srhHazir: SRH_HAZIR, kureYazi: kureYazi, logo: logo, acbLogo: acbLogo, acbA: acbA, acbSVG: acbSVG, ACB: ACB, coverLogo: false, lang: 'en', fontHand: '"Caveat", cursive', fontUI: '"Rubik", sans-serif' };
+  return { FRONTS: FRONTS, aycKat: aycKat, XTREE_ORN: XTREE_ORN, sleigh: sleigh, deer: deer, drawCover: drawCover, coverFoil: coverFoil, dioFace: dioFace, drawFloor: drawFloor, LIGHT: LIGHT, foil: foil, FONT_NUM: FONT_NUM, FONT_SCRIPT: FONT_SCRIPT, drawBackdrop: drawBackdrop, drawBase: drawBase, vgAlan: vgAlan, VGP: VGP, cicek: cicek, BR: BR, brLogo: brLogo, brMark: brMark, brSVG: brSVG, CIZIM: CIZIM, A3PAL_EK: A3PAL_EK, trainAtlas: trainAtlas, cookieArt: cookieArt, campus: campus, ribbon: ribbon, rng: rng, globe2D: globe2D, SRB: SRB, SRD: SRD, SKY: SKY, SKC: SKC, SRT: SRT, SRISIK: SRISIK, srhCiz: srhCiz, srhNota: srhNota, srhHazir: SRH_HAZIR, kureYazi: kureYazi, logo: logo, acbLogo: acbLogo, acbA: acbA, acbSVG: acbSVG, ACB: ACB, coverLogo: false, lang: 'en', fontHand: '"Caveat", cursive', fontUI: '"Rubik", sans-serif' };
 })();
 
 // Kart geometrisi: CSS 3D matrisleri, açılma durumu ve "ekrandan taşmasın" ölçek hesabı.
@@ -7189,7 +7186,7 @@ var KA = window.KART_AYAR || {}, CANLI = !!KA.canli;
 // Ölçüm olayları: yalnız kart numarası, dil ve yöntem gider; isim, dilek ve link hiçbir zaman gitmez
 function iz(ev, o, f) { if (!CANLI) return; try { var d = { event: KA.olayOneki ? ev.replace('newyear_card', KA.olayOneki) : ev, card_front: FR[f === undefined ? st.f : f].en, card_lang: lang }; for (var k in o || {}) d[k] = o[k]; if (KA.ga4 && window.gtag) { var ad = d.event; delete d.event; window.gtag('event', ad, d); } else (window.dataLayer = window.dataLayer || []).push(d); } catch (e) {} }
 var CORP = (function () { for (var i = 0; i < FR.length; i++) if (FR[i].corporate) return i; return 0; })();
-var LANG = {"tr": {"draft": "Taslak, yayında değil. Metin hukuk ve tıbbi onay bekliyor.", "tabSend": "Gönderen ekranı", "tabRecv": "Alıcı ekranı", "h1": "Hatırlarsın, yılbaşında kart gönderirdik.", "lead": "Sevdiğine eski usul bir yılbaşı kartı gönder. İçinde küçük bir dilek var.", "s1": "1. Kartın ön yüzünü seç", "coverLogo": "Kapakta Acıbadem logosu olsun", "s2": "2. Dileğini seç ya da kendin yaz", "ownL": "Kendi dileğin", "penH": "Not hangi el yazısıyla yazılsın?", "s3": "3. Kime, kimden?", "kPerson": "Gönderen: kişi", "kCorp": "Gönderen: Acıbadem (kurumsal)", "toL": "Kime", "fromL": "Kimden", "foot": "Acıbadem Sağlık Grubu. Bu sayfadaki bilgiler genel bilgilendirme amaçlıdır.", "org": "Acıbadem Sağlık Grubu", "corpTag": "Kurumsal mod, taslak", "corp1": "Bu modda kartı bir kişi değil, Acıbadem gönderir. Kapakta ve kartın içinde Acıbadem logosu, imzada A sembolü kullanılır. Kurumsal metinler onay bekliyor.", "corp2": "Kurumsal kartları bir alıcı listesine toplu göndermek için Toplu gönderim panelini kullan: CSV yükle, her alıcıya kişisel link ve e-posta hazırlansın.", "pvH": "Önizleme", "open": "Kartı aç", "shake": "Kar küresini salla", "send": "Kartı gönder", "waH": "WhatsApp'ta alıcının göreceği mesaj", "linkNote": "Kartın içeriği linkin içinde taşınır, hiçbir sunucuda saklanmaz.", "wa": "WhatsApp'ta gönder", "copy": "Linki kopyala", "see": "Alıcı ne görecek?", "globeHint": "Kar küresini sallamak için üstüne dokun.", "backH": "Kartın arkasında bir dilek daha var", "hidden": "Bu yıl senden bir dileğim daha var: Check-up'ını yaptır, olur mu? Çünkü sen bize lazımsın.", "reveal": "Kazımadan göster", "cu": "Check-up hakkında bilgi al", "again": "Kendi kartını oluştur", "cuNote": "Taslak notu: düğme acibademinternational.com check-up sayfasını açar.", "w0": "Yeni yılın sağlık, huzur ve neşe getirsin.", "w1": "Nice güzel yıllara, hep birlikte.", "w2": "Yeni yılda da kahkahan eksik olmasın.", "pen0": "Dolma kalem", "pen1": "Kaligrafi", "pen2": "Resmî mürekkep", "pen3": "Okul el yazısı", "pen4": "Gündelik", "ribbon": "Mutlu Yıllar", "roleCard": "kart", "cardOf": " yılbaşı kartı, ", "isOpen": "açık", "isClosed": "kapalı. Açmak için Enter", "close": "Kartı kapat", "rLeadIn": "Kartın içinde sana bir dilek var.", "rLead": "Açmak için karta dokun.", "less": "Daha az göster", "all": "Tüm modelleri göster ({n})", "waCorp": "Acıbadem'den sana eski usul bir yılbaşı kartı var. Açmak için linke dokun.", "waPerson": "sana eski usul bir yılbaşı kartı gönderdim. Açmak için linke dokun.", "copied": "Link kopyalandı", "copyFail": "Kopyalanamadı", "opened": "Kart açıldı.", "dear": "Sevgili", "love": "Sevgiyle,", "rtCorpA": "{a}, Acıbadem'den sana bir yılbaşı kartı var.", "rtCorp": "Acıbadem'den sana bir yılbaşı kartı var.", "rtA": "{a}, sana bir yılbaşı kartı var.", "rt": "Sana bir yılbaşı kartı var.", "scr0": "Parmağınla kaplamanın tamamını kazı.", "scr1": "Kazıdın: %{p}. Devam et.", "scr2": "Az kaldı: %{p}. Köşeleri de kazı.", "scrDone": "İşte dilek!", "plain": "Notu düz yazıyla göster", "hand": "El yazısına dön", "coat1": "Tamamını kazı", "coat2": "bir dilek saklı", "aScreen": "Ekran", "aFronts": "Kart ön yüzleri", "aSender": "Gönderen", "pOwn": "Buraya yazabilirsin...", "pTo": "Annem", "pFrom": "Elif"}, "en": {"draft": "Draft, not live. The text is awaiting legal and medical approval.", "tabSend": "Sender screen", "tabRecv": "Recipient screen", "h1": "Remember when we sent cards at New Year?", "lead": "Send someone you love an old-fashioned New Year card, with a small wish inside.", "s1": "1. Choose the front of the card", "coverLogo": "Put the Acıbadem logo on the cover", "s2": "2. Choose a wish or write your own", "ownL": "Your own wish", "penH": "Which handwriting should the note use?", "s3": "3. To and from", "kPerson": "Sender: a person", "kCorp": "Sender: Acıbadem (corporate)", "toL": "To", "fromL": "From", "foot": "Acıbadem Healthcare Group. The information on this page is for general information only.", "org": "Acıbadem Healthcare Group", "corpTag": "Corporate mode, draft", "corp1": "In this mode the card comes from Acıbadem, not from a person. The Acıbadem logo appears on the cover and inside the card, and the A symbol in the signature. Corporate texts are awaiting approval.", "corp2": "To send corporate cards to a recipient list, use the Bulk sending panel: upload a CSV and each recipient gets a personal link and email.", "pvH": "Preview", "open": "Open the card", "shake": "Shake the snow globe", "send": "Send the card", "waH": "The message the recipient will see on WhatsApp", "linkNote": "The card content travels inside the link and isn't stored on any server.", "wa": "Send on WhatsApp", "copy": "Copy the link", "see": "What will the recipient see?", "globeHint": "Tap the snow globe to shake it.", "backH": "There's one more wish on the back of the card", "hidden": "I have one more wish for you this year: will you get your check-up? Because we need you.", "reveal": "Show without scratching", "cu": "Learn about check-ups", "again": "Create your own card", "cuNote": "Draft note: the button opens the check-up page on acibademinternational.com.", "w0": "May the new year bring you health, peace and joy.", "w1": "Here's to many happy years, together.", "w2": "May the new year be full of your laughter.", "pen0": "Fountain pen", "pen1": "Calligraphy", "pen2": "Formal ink", "pen3": "School cursive", "pen4": "Casual", "ribbon": "Happy New Year", "roleCard": "card", "cardOf": " New Year card, ", "isOpen": "open", "isClosed": "closed. Press Enter to open", "close": "Close the card", "rLeadIn": "There's a wish for you inside.", "rLead": "Tap the card to open it.", "less": "Show fewer", "all": "Show all designs ({n})", "waCorp": "Acıbadem has sent you an old-fashioned New Year card. Tap the link to open it.", "waPerson": "I sent you an old-fashioned New Year card. Tap the link to open it.", "copied": "Link copied", "copyFail": "Couldn't copy", "opened": "Card opened.", "dear": "Dear", "love": "With love,", "rtCorpA": "{a}, Acıbadem has sent you a New Year card.", "rtCorp": "Acıbadem has sent you a New Year card.", "rtA": "{a}, you have a New Year card.", "rt": "You have a New Year card.", "scr0": "Scratch off the whole coating with your finger.", "scr1": "Scratched: {p}%. Keep going.", "scr2": "Almost there: {p}%. Get the corners too.", "scrDone": "Here's the wish!", "plain": "Show the note in plain text", "hand": "Back to handwriting", "coat1": "Scratch it all off", "coat2": "a wish is hidden here", "aScreen": "Screen", "aFronts": "Card fronts", "aSender": "Sender", "pOwn": "Write it here...", "pTo": "Mom", "pFrom": "Alex"}};
+var LANG = {"tr": {"draft": "Taslak, yayında değil. Metin hukuk ve tıbbi onay bekliyor.", "tabSend": "Gönderen ekranı", "tabRecv": "Alıcı ekranı", "h1": "Hatırlarsın, yılbaşında kart gönderirdik.", "lead": "Sevdiğine eski usul bir yılbaşı kartı gönder. İçinde küçük bir dilek var.", "s1": "1. Kartın ön yüzünü seç", "s2": "2. Dileğini seç ya da kendin yaz", "ownL": "Kendi dileğin", "penH": "Not hangi el yazısıyla yazılsın?", "s3": "3. Kime, kimden?", "kPerson": "Gönderen: kişi", "kCorp": "Gönderen: Acıbadem (kurumsal)", "toL": "Kime", "fromL": "Kimden", "foot": "Acıbadem Sağlık Grubu. Bu sayfadaki bilgiler genel bilgilendirme amaçlıdır.", "org": "Acıbadem Sağlık Grubu", "corpTag": "Kurumsal mod, taslak", "corp1": "Bu modda kartı bir kişi değil, Acıbadem gönderir. Kapakta ve kartın içinde Acıbadem logosu, imzada A sembolü kullanılır. Kurumsal metinler onay bekliyor.", "corp2": "Kurumsal kartları bir alıcı listesine toplu göndermek için Toplu gönderim panelini kullan: CSV yükle, her alıcıya kişisel link ve e-posta hazırlansın.", "pvH": "Önizleme", "open": "Kartı aç", "shake": "Kar küresini salla", "send": "Kartı gönder", "waH": "WhatsApp'ta alıcının göreceği mesaj", "linkNote": "Kartın içeriği linkin içinde taşınır, hiçbir sunucuda saklanmaz.", "wa": "WhatsApp'ta gönder", "copy": "Linki kopyala", "see": "Alıcı ne görecek?", "globeHint": "Kar küresini sallamak için üstüne dokun.", "backH": "Kartın arkasında bir dilek daha var", "hidden": "Bu yıl senden bir dileğim daha var: Check-up'ını yaptır, olur mu? Çünkü sen bize lazımsın.", "reveal": "Kazımadan göster", "cu": "Check-up hakkında bilgi al", "again": "Kendi kartını oluştur", "cuNote": "Taslak notu: düğme acibademinternational.com check-up sayfasını açar.", "w0": "Yeni yılın sağlık, huzur ve neşe getirsin.", "w1": "Nice güzel yıllara, hep birlikte.", "w2": "Yeni yılda da kahkahan eksik olmasın.", "pen0": "Dolma kalem", "pen1": "Kaligrafi", "pen2": "Resmî mürekkep", "pen3": "Okul el yazısı", "pen4": "Gündelik", "ribbon": "Mutlu Yıllar", "roleCard": "kart", "cardOf": " yılbaşı kartı, ", "isOpen": "açık", "isClosed": "kapalı. Açmak için Enter", "close": "Kartı kapat", "rLeadIn": "Kartın içinde sana bir dilek var.", "rLead": "Açmak için karta dokun.", "less": "Daha az göster", "all": "Tüm modelleri göster ({n})", "waCorp": "Acıbadem'den sana eski usul bir yılbaşı kartı var. Açmak için linke dokun.", "waPerson": "sana eski usul bir yılbaşı kartı gönderdim. Açmak için linke dokun.", "copied": "Link kopyalandı", "copyFail": "Kopyalanamadı", "opened": "Kart açıldı.", "dear": "Sevgili", "love": "Sevgiyle,", "rtCorpA": "{a}, Acıbadem'den sana bir yılbaşı kartı var.", "rtCorp": "Acıbadem'den sana bir yılbaşı kartı var.", "rtA": "{a}, sana bir yılbaşı kartı var.", "rt": "Sana bir yılbaşı kartı var.", "scr0": "Parmağınla kaplamanın tamamını kazı.", "scr1": "Kazıdın: %{p}. Devam et.", "scr2": "Az kaldı: %{p}. Köşeleri de kazı.", "scrDone": "İşte dilek!", "plain": "Notu düz yazıyla göster", "hand": "El yazısına dön", "coat1": "Tamamını kazı", "coat2": "bir dilek saklı", "aScreen": "Ekran", "aFronts": "Kart ön yüzleri", "aSender": "Gönderen", "pOwn": "Buraya yazabilirsin...", "pTo": "Annem", "pFrom": "Elif"}, "en": {"draft": "Draft, not live. The text is awaiting legal and medical approval.", "tabSend": "Sender screen", "tabRecv": "Recipient screen", "h1": "Remember when we sent cards at New Year?", "lead": "Send someone you love an old-fashioned New Year card, with a small wish inside.", "s1": "1. Choose the front of the card", "s2": "2. Choose a wish or write your own", "ownL": "Your own wish", "penH": "Which handwriting should the note use?", "s3": "3. To and from", "kPerson": "Sender: a person", "kCorp": "Sender: Acıbadem (corporate)", "toL": "To", "fromL": "From", "foot": "Acıbadem Healthcare Group. The information on this page is for general information only.", "org": "Acıbadem Healthcare Group", "corpTag": "Corporate mode, draft", "corp1": "In this mode the card comes from Acıbadem, not from a person. The Acıbadem logo appears on the cover and inside the card, and the A symbol in the signature. Corporate texts are awaiting approval.", "corp2": "To send corporate cards to a recipient list, use the Bulk sending panel: upload a CSV and each recipient gets a personal link and email.", "pvH": "Preview", "open": "Open the card", "shake": "Shake the snow globe", "send": "Send the card", "waH": "The message the recipient will see on WhatsApp", "linkNote": "The card content travels inside the link and isn't stored on any server.", "wa": "Send on WhatsApp", "copy": "Copy the link", "see": "What will the recipient see?", "globeHint": "Tap the snow globe to shake it.", "backH": "There's one more wish on the back of the card", "hidden": "I have one more wish for you this year: will you get your check-up? Because we need you.", "reveal": "Show without scratching", "cu": "Learn about check-ups", "again": "Create your own card", "cuNote": "Draft note: the button opens the check-up page on acibademinternational.com.", "w0": "May the new year bring you health, peace and joy.", "w1": "Here's to many happy years, together.", "w2": "May the new year be full of your laughter.", "pen0": "Fountain pen", "pen1": "Calligraphy", "pen2": "Formal ink", "pen3": "School cursive", "pen4": "Casual", "ribbon": "Happy New Year", "roleCard": "card", "cardOf": " New Year card, ", "isOpen": "open", "isClosed": "closed. Press Enter to open", "close": "Close the card", "rLeadIn": "There's a wish for you inside.", "rLead": "Tap the card to open it.", "less": "Show fewer", "all": "Show all designs ({n})", "waCorp": "Acıbadem has sent you an old-fashioned New Year card. Tap the link to open it.", "waPerson": "I sent you an old-fashioned New Year card. Tap the link to open it.", "copied": "Link copied", "copyFail": "Couldn't copy", "opened": "Card opened.", "dear": "Dear", "love": "With love,", "rtCorpA": "{a}, Acıbadem has sent you a New Year card.", "rtCorp": "Acıbadem has sent you a New Year card.", "rtA": "{a}, you have a New Year card.", "rt": "You have a New Year card.", "scr0": "Scratch off the whole coating with your finger.", "scr1": "Scratched: {p}%. Keep going.", "scr2": "Almost there: {p}%. Get the corners too.", "scrDone": "Here's the wish!", "plain": "Show the note in plain text", "hand": "Back to handwriting", "coat1": "Scratch it all off", "coat2": "a wish is hidden here", "aScreen": "Screen", "aFronts": "Card fronts", "aSender": "Sender", "pOwn": "Write it here...", "pTo": "Mom", "pFrom": "Alex"}};
 
 (function (T, E) {
   var CT = { all: ['Tümü', 'All'], kure: ['Kar küreleri', 'Snow globes'], serhan: ['Serhan', 'Serhan'], kutu: ['Işık kutuları', 'Light boxes'], tiyatro: ['Kâğıt tiyatro', 'Paper theatre'], tren: window.KART_AYAR ? ['Tren ve kurabiye', 'Trains & cookies'] : ['Kurabiyeler', 'Cookies'], acb: ['Acıbadem', 'Acıbadem'], marka: ['Markalar', 'Brands'], imc: ['Acıbadem IMC', 'Acıbadem IMC'], dgs: ['DGS', 'DGS'], renewa: ['Renewa Clinic', 'Renewa Clinic'], dbs: ['dbs', 'dbs'], hayvan: ['Hayvanlar', 'Animals'], klasik: ['Klasikler', 'Classics'] };
@@ -7254,7 +7251,6 @@ var LANG = {"tr": {"draft": "Taslak, yayında değil. Metin hukuk ve tıbbi onay
   T.cvW = '{a}, kartına cevabım burada. Açmak için linke dokun.'; E.cvW = '{a}, here is my reply to your card. Tap the link to open it.';
   T.cvT = '{a}, kartına cevap geldi.'; E.cvT = '{a}, your card got a reply.'; T.cvT0 = 'Kartına cevap geldi.'; E.cvT0 = 'Your card got a reply.';
   T.imzS = '{ad} tasarladı, size mutlu yıllar diler.'; E.imzS = '{ad} designed these cards and wishes you a happy New Year.'; T.imzK = '{ad} hazırladı'; E.imzK = 'by {ad}'; T.imzY = '(yeni sekmede açılır)'; E.imzY = '(opens in a new tab)';
-  T.coverLogoN = 'Kapakta marka logosu olsun'; E.coverLogoN = 'Put a brand logo on the cover'; T.coverLogoB = 'Kapakta {m} logosu olsun'; E.coverLogoB = 'Put the {m} logo on the cover'; T.lgA = 'Kapaktaki logo'; E.lgA = 'Logo on the cover';
   T.toU = 'Kartı kime gönderiyorsun? Adını yaz.'; E.toU = 'Who is this card for? Write their name.'; T.fromU = 'Kart senden gidiyor, adını yaz.'; E.fromU = 'This card is from you. Write your name.';
   T.pTo = 'Dostum'; E.pTo = 'Friend'; T.pYou = 'Adın'; E.pYou = 'Your name'; T.ornAd = 'Çalışma Arkadaşım|Ayşe|Mehmet|Annem|Öğretmenim|Komşum|Canım Kardeşim'; E.ornAd = 'Colleague|Emma|James|Mom|My Teacher|Neighbor|Little Brother';
   T.hid2 = 'Bu yıl senden bir dileğim daha var: Ara sıra başını kaldır, yıldızlara bak. Sağlıkla, hayranlıkla.'; E.hid2 = 'I have one more wish for you this year: look up at the stars now and then. In good health, and in wonder.';
@@ -7314,13 +7310,13 @@ var PENS = [
   { n: 'Gündelik', f: '"Caveat", cursive', w: 600, sz: 1.14 }
 ];
 function org() { return tr_('org'); }
-var st = { f: 20, w: 0, own: '', to: '', from: '', y: 0, k: 0, l: 0, c: 0, fPerson: 20 };
+var st = { f: 20, w: 0, own: '', to: '', from: '', y: 0, k: 0, c: 0, fPerson: 20 };
 var wish = function () { return st.own.trim() || wishText(st.w); };
 var ADL = KA.adlar || (CANLI ? {} : { kime: { tr: 'Dostum', en: 'Friend' }, kimden: { tr: 'Serhan', en: 'Serhan' } });
 // Gelen karttan sonra kendi kartını yazan kişi: adına başkasının imzası atılmaz
 var MISAFIR = false; try { MISAFIR = sessionStorage.getItem('kartMisafir') === '1'; } catch (e) {}
 var YZ = { tm: 0, i: 0, n: 0, d: 0, b: 0, s: 0, on: false };
-var card = function () { return { f: st.f, d: wish(), a: st.to, g: st.k ? '' : st.from, y: st.y, k: st.k, l: lgFor(st.f), n: lang, c: st.k ? 0 : st.c }; };
+var card = function () { return { f: st.f, d: wish(), a: st.to, g: st.k ? '' : st.from, y: st.y, k: st.k, l: lgFor(st.f, st.k), n: lang, c: st.k ? 0 : st.c }; };
 
 // Üretimde: kart bilgisi linke base64url JSON olarak eklenir, sunucuya gitmez.
 var encode = function (o) { return btoa(unescape(encodeURIComponent(JSON.stringify(o)))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, ''); };
@@ -7465,7 +7461,7 @@ function stepUI() {
     if (n === SP.n) b.setAttribute('aria-current', 'step'); else b.removeAttribute('aria-current');
   });
   if (typeof CVP !== 'undefined' && CVP) { cvBas(); cvUI(); }
-  logoUI(); yzBak(); $('sh2').textContent = frName(st.f).replace(/^[^:]+: /, '');
+  yzBak(); $('sh2').textContent = frName(st.f).replace(/^[^:]+: /, '');
   $('demoN').style.visibility = st.to && (st.from || st.k) ? 'hidden' : '';
   $('fPrev').setAttribute('aria-label', tr_('fPrev')); $('fNext').setAttribute('aria-label', tr_('fNext'));
 }
@@ -7574,7 +7570,7 @@ function drawCats() {
   brsCiz();
 }
 $('cats').addEventListener('click', function (e) { var b = e.target.closest('button'); if (!b) return; cat = b.dataset.c; showAll = false; drawThumbs(); var n = $('cats').querySelector('[data-c="' + cat + '"]'); if (n) n.focus({ preventScroll: true }); });
-function thumb(i) { var c = mk(300, 200), was = CardArt.coverLogo; CardArt.coverLogo = lgFor(i); CardArt.drawCover(c.getContext('2d'), i); CardArt.coverLogo = was; c.setAttribute('aria-hidden', 'true'); return c; }
+function thumb(i) { var c = mk(300, 200), was = CardArt.coverLogo; CardArt.coverLogo = lgFor(i, st.k); CardArt.drawCover(c.getContext('2d'), i); CardArt.coverLogo = was; c.setAttribute('aria-hidden', 'true'); return c; }
 var thumbs = {};
 function drawThumbs() {
   drawCats();
@@ -7638,7 +7634,7 @@ $('from').addEventListener('input', function (e) { st.from = e.target.value.trim
 $('pens').addEventListener('change', function (e) { st.y = +e.target.value; penOn(); pvShow(); if (!isOpen()) autoOpen(120); });
 function penOn() { Array.prototype.forEach.call(document.querySelectorAll('#pens label'), function (l) { var i = l.querySelector('input'); l.classList.toggle('on', !!(i && i.checked)); }); }
 function setCorp(k) {
-  st.k = k;
+  st.k = k; thumbs = {};
   $('fromL').hidden = !!k; $('fromCorp').hidden = !k; $('corpBox').hidden = !k; if (k) adUyari('from', false);
   if (k) { st.f = CORP; } else { st.f = st.fPerson === CORP ? 20 : st.fPerson; }
   drawThumbs(); texts(); stepUI(); pvShow(); afterToggle();
@@ -7647,10 +7643,7 @@ function setCorp(k) {
 $('k0').addEventListener('change', function () { setCorp(0); });
 $('k1').addEventListener('change', function () { setCorp(1); });
 $('lgMini').innerHTML = CardArt.acbSVG('currentColor', true);
-// Kapakta logo (isteğe bağlı; kurumsal kapakta logo zaten var)
-$('coverLogo').addEventListener('change', function (e) { logoSec(e.target.checked ? brNo(st.f) || LG.son || markalar()[0] || 1 : 0); });
 // ---------- Markalar: Acıbadem, Acıbadem IMC, DGS, Renewa Clinic, dbs. Karttaki l alanı kapak logosunun numarasıdır (0: yok) ----------
-var LG = { son: 0 };
 function brNo(i) { return FR[i].br || (inCat(i, 'acb') ? 1 : 0); }
 function brAd(n) { return tr_('c_' + MKS[n - 1]); }
 function brSira(L) { return L.sort(function (a, b) { var x = CATS.indexOf(MKS[a - 1]), y = CATS.indexOf(MKS[b - 1]); return (x < 0 ? 99 : x) - (y < 0 ? 99 : y) || a - b; }); }
@@ -7659,25 +7652,16 @@ function markalar() {
   if (MARKA !== true) return MARKA && KA.marka.logo ? [1] : [];
   var v = {}, L; for (var i = 0; i < FR.length; i++) if (brNo(i) && kartVar(i)) v[brNo(i)] = 1; L = Object.keys(v).map(Number); return L.length ? brSira(L) : MKG ? [] : [1];
 }
-// Bu kapakta hangi logo olsun: kartın kendi markası varsa o, yoksa seçilen
-function lgFor(i) { if (!st.l) return 0; var b = brNo(i); return b && markalar().indexOf(b) >= 0 ? b : st.l; }
-function brDugme(b, L, secili, rol) {
-  b.innerHTML = ''; L.forEach(function (n) { var x = el('button'); x.type = 'button'; x.dataset.m = n; if (rol) { x.setAttribute('role', 'radio'); x.setAttribute('aria-checked', String(n === secili)); } else x.setAttribute('aria-pressed', String(n === secili)); x.setAttribute('aria-label', brAd(n)); x.innerHTML = CardArt.brSVG(n); x.firstChild.setAttribute('aria-hidden', 'true'); b.appendChild(x); });
+// Kapaktaki logo: marka kartında o markanınki, sade kartta yok. Tek markalı sitede ve kurumsal gönderimde (k) hep sahibinin logosu
+function lgFor(i, k) { return MARKA === true ? brNo(i) || (k ? 1 : 0) : MARKA && KA.marka.logo ? 1 : 0; }
+function brDugme(b, L, secili) {
+  b.innerHTML = ''; L.forEach(function (n) { var x = el('button'); x.type = 'button'; x.dataset.m = n; x.setAttribute('aria-pressed', String(n === secili)); x.setAttribute('aria-label', brAd(n)); x.innerHTML = CardArt.brSVG(n); x.firstChild.setAttribute('aria-hidden', 'true'); b.appendChild(x); });
 }
 function brsCiz() { var L = markalar(), ac = L.length > 1 && (cat === 'marka' || MKS.indexOf(cat) >= 0); $('brs').hidden = !ac; if (ac) brDugme($('brs'), L, MKS.indexOf(cat) + 1); }
 $('brs').addEventListener('click', function (e) { var b = e.target.closest('button'); if (!b) return; var k = MKS[b.dataset.m - 1]; cat = cat === k ? 'marka' : k; showAll = false; drawThumbs(); var n = $('brs').querySelector('[data-m="' + b.dataset.m + '"]'); if (n) n.focus({ preventScroll: true }); });
-function logoUI() {
-  var L = markalar(), b = brNo(st.f), kendi = b && L.indexOf(b) >= 0; $('coverLogoL').hidden = !L.length || CardArt.logolu(st.f); $('coverLogo').checked = !!st.l;
-  $('coverLogoT').textContent = MARKA === true && kendi ? tr_('coverLogoB', { m: brAd(b) }) : MARKA === true && L.length > 1 ? tr_('coverLogoN') : MARKA === true && L.length === 1 && L[0] > 1 ? tr_('coverLogoB', { m: brAd(L[0]) }) : tr_('coverLogo');
-  var ac = !!st.l && !kendi && L.length > 1 && !$('coverLogoL').hidden; $('lgs').hidden = !ac; if (ac) brDugme($('lgs'), L, st.l, 1);
-}
-function logoSec(n) { st.l = n; if (n) LG.son = n; thumbs = {}; clearTimeout(SP.tm); setOpen(false); logoUI(); pvShow(); afterToggle(); }
-$('lgs').addEventListener('click', function (e) { var b = e.target.closest('button'); if (!b) return; logoSec(+b.dataset.m); var n = $('lgs').querySelector('[data-m="' + st.l + '"]'); if (n) n.focus({ preventScroll: true }); });
-$('lgs').addEventListener('keydown', function (e) { var d = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key]; if (!d) return; e.preventDefault(); var L = markalar(); logoSec(L[(L.indexOf(st.l) + d + L.length) % L.length]); var n = $('lgs').querySelector('[data-m="' + st.l + '"]'); if (n) n.focus({ preventScroll: true }); });
-// Marka görünüyorsa logosu kapakta açık başlar. Linkteki tek marka: kategorisi seçili. Birkaç marka: "Markalar" seçili. Hepsi (tum): seçim ekranı olağan sırasıyla
+// Linkteki tek marka: kategorisi seçili. Birkaç marka: "Markalar" seçili. Hepsi (tum): seçim ekranı olağan sırasıyla
 function mklKur() {
-  var L = MKO.filter(function (n) { return markalar().indexOf(n) >= 0; }); MKO = L; LG.son = L[0] || markalar()[0] || 0;
-  if (!(KA.markalar && KA.markalar.kapakLogo === false)) st.l = LG.son;
+  var L = MKO.filter(function (n) { return markalar().indexOf(n) >= 0; }); MKO = L;
   if (!L.length || incoming) return; cat = L.length === 1 ? MKS[L[0] - 1] : 'marka'; st.f = st.fPerson = order()[0];
 }
 
@@ -9083,8 +9067,8 @@ function mkGelen(g, sec) {
   var n = MARKA === true ? brNo(g.f) || g.l || 0 : 0; if (!n) return;
   if (MKG && MKG.indexOf(n) < 0) MKG.push(n);
   if (!MKG && MKQ === 'tum' || markalar().indexOf(n) < 0) return;
-  MKO = [n].concat(MKO.filter(function (m) { return m !== n; })); MKQ = MKO.map(function (m) { return MKS[m - 1]; }).join('+'); LG.son = n;
-  if (sec) { cat = MKS[n - 1]; showAll = false; st.f = st.fPerson = order()[0]; if (!(KA.markalar && KA.markalar.kapakLogo === false)) st.l = n; }
+  MKO = [n].concat(MKO.filter(function (m) { return m !== n; })); MKQ = MKO.map(function (m) { return MKS[m - 1]; }).join('+');
+  if (sec) { cat = MKS[n - 1]; showAll = false; st.f = st.fPerson = order()[0]; }
 }
 function kartaGec(cv) {
   if (CVP.z) return;
@@ -9104,9 +9088,9 @@ function kartaGec(cv) {
       SP.n = 1; SP.max = 1; SP.d = 0; SP.y = 0; st.c = cv ? 1 : 0;
       if (g.n !== lang) setLang(g.n);
       if (cv) {
-        CVP.m = g.f; st.to = g.g; st.from = adMi('kime', g.a) ? '' : g.a; st.own = tr_('cvD'); st.f = st.fPerson = yeni; st.l = 0; $('to').value = st.to; $('from').value = st.from; $('draftNote').hidden = true; lists();
+        CVP.m = g.f; st.to = g.g; st.from = adMi('kime', g.a) ? '' : g.a; st.own = tr_('cvD'); st.f = st.fPerson = yeni; $('to').value = st.to; $('from').value = st.from; $('draftNote').hidden = true; lists();
       }
-      drawThumbs(); if (typeof logoUI === 'function') logoUI(); showView('send'); if (cv) stepGo(2);
+      drawThumbs(); showView('send'); if (cv) stepGo(2);
       setTimeout(kapat, reduced ? 0 : Math.max(120, (cv ? 900 : 420) - (performance.now() - t0)));
     }, 30);
   }
@@ -9278,7 +9262,7 @@ function applyDraft(o) {
   setLang(o.n);
   var wi = -1; for (var i = 0; i < DILEK.length; i++) if (o.d === LANG[o.n]['w' + i]) wi = i;
   if (wi >= 0) { st.w = wi; st.own = ''; } else { st.own = o.d; }
-  st.c = o.c ? 1 : 0; st.to = o.a; st.from = o.g; st.y = o.y; st.l = o.l; if (!o.k) st.fPerson = o.f;
+  st.c = o.c ? 1 : 0; st.to = o.a; st.from = o.g; st.y = o.y; if (!o.k) st.fPerson = o.f;
   $('to').value = st.to; $('from').value = st.from; $('own').value = st.own;
   $(o.k ? 'k1' : 'k0').checked = true; lists(); thumbs = {};
   setCorp(o.k ? 1 : 0);
@@ -9299,7 +9283,7 @@ var PN_TPL = {
     en: { sub: '{ad}, {kimden} has sent you a New Year card', pre: "Tap to open, there's a little wish inside.", title: '{ad}, {kimden} has sent you a New Year card.', body: 'An old-fashioned postcard. Open the envelope and the card opens with a short tune, with a little wish inside for you.', btn: 'Open your card', foot: 'Acıbadem Healthcare Group' }
   }
 };
-PN.def = { k: 1, f: CORP, w: 0, own: '', y: 0, n: 'tr', l: KA.markalar && KA.markalar.kapakLogo === false ? 0 : 1, from: '' };
+PN.def = { k: 1, f: CORP, w: 0, own: '', y: 0, n: 'tr', from: '' };
 PN.tpl = { tr: Object.assign({}, PN_TPL[1].tr), en: Object.assign({}, PN_TPL[1].en) };
 (function () {
   try {
@@ -9462,7 +9446,7 @@ function pCardOf(r) {
   var n = (r && r.n) || PN.def.n, k = PN.def.k ? 1 : 0, d;
   if (r && r.d != null) d = typeof r.d === 'number' ? LANG[n]['w' + r.d] : r.d;
   else d = PN.def.own.trim() || LANG[n]['w' + PN.def.w];
-  return { f: r && r.f != null ? r.f : PN.def.f, d: String(d || '').slice(0, 120), a: (r && r.a || '').slice(0, 24), g: k ? '' : String((r && r.g) || PN.def.from || '').slice(0, 24), y: r && r.y != null ? r.y : PN.def.y, k: k, l: PN.def.l ? 1 : 0, n: n };
+  return { f: r && r.f != null ? r.f : PN.def.f, d: String(d || '').slice(0, 120), a: (r && r.a || '').slice(0, 24), g: k ? '' : String((r && r.g) || PN.def.from || '').slice(0, 24), y: r && r.y != null ? r.y : PN.def.y, k: k, l: lgFor(r && r.f != null ? r.f : PN.def.f, k), n: n };
 }
 function pBase() { var b = (PN.base || '').trim(); return /^https:\/\/[^\s]+$/.test(b) ? b : shareBase(); }
 function pLink(c, src) { return pBase() + '?k=' + encode(pack(c)) + '&utm_source=' + (src || 'email') + '&utm_medium=kart&utm_campaign=yilbasi2027'; }
@@ -9511,7 +9495,7 @@ function pWishOpts() {
 }
 function pThumb() {
   var c = $('pThumb'), d = Math.min(DPR, 2), x; c.width = 120 * d; c.height = 80 * d; x = c.getContext('2d'); x.setTransform(c.width / 300, 0, 0, c.height / 200, 0, 0);
-  var was = CardArt.coverLogo, wl = CardArt.lang; CardArt.coverLogo = PN.def.l; CardArt.lang = PN.def.n; CardArt.drawCover(x, PN.def.f); CardArt.coverLogo = was; CardArt.lang = wl;
+  var was = CardArt.coverLogo, wl = CardArt.lang; CardArt.coverLogo = lgFor(PN.def.f, PN.def.k); CardArt.lang = PN.def.n; CardArt.drawCover(x, PN.def.f); CardArt.coverLogo = was; CardArt.lang = wl;
 }
 function pTplUI() {
   var T = PN.tpl[PN.tl];
@@ -9525,7 +9509,7 @@ function pBaseUI() {
 }
 function pSettingsUI() {
   $('pK1').checked = !!PN.def.k; $('pK0').checked = !PN.def.k; $('pFromNameL').hidden = !!PN.def.k; $('pFromName').value = PN.def.from;
-  $('pF').value = String(PN.def.f); $('pY').value = String(PN.def.y); $('pN').value = PN.def.n; $('pL').checked = !!PN.def.l; $('pOwn').value = PN.def.own;
+  $('pF').value = String(PN.def.f); $('pY').value = String(PN.def.y); $('pN').value = PN.def.n; $('pOwn').value = PN.def.own;
   $('pFromAddr').value = PN.from; $('pReply').value = PN.reply; $('pBase').value = PN.base;
   pWishOpts(); pThumb(); pTplUI(); pBaseUI();
 }
@@ -9547,7 +9531,6 @@ $('pW').addEventListener('change', function (e) { var v = e.target.value; if (v 
 $('pOwn').addEventListener('input', function (e) { PN.def.own = e.target.value; pChanged(); });
 $('pY').addEventListener('change', function (e) { PN.def.y = +e.target.value; pChanged(); });
 $('pN').addEventListener('change', function (e) { PN.def.n = e.target.value === 'en' ? 'en' : 'tr'; pWishOpts(); pThumb(); pChanged(); });
-$('pL').addEventListener('change', function (e) { PN.def.l = e.target.checked ? 1 : 0; pThumb(); pChanged(); });
 $('pTlTr').addEventListener('click', function () { PN.tl = 'tr'; pTplUI(); });
 $('pTlEn').addEventListener('click', function () { PN.tl = 'en'; pTplUI(); });
 [['pSub', 'sub'], ['pPre', 'pre'], ['pTitle', 'title'], ['pBody', 'body'], ['pBtn', 'btn'], ['pFoot', 'foot']].forEach(function (p) {
