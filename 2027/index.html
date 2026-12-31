@@ -2480,8 +2480,13 @@ var CardArt = (function () {
   function srhParca(n, g, o) {
     var b = SRB[n], alt = o.alt || b[1] + b[3], px = 2, w = b[2] * g.k + px * 2, h = (alt - b[1]) * g.k + px, cx = g.x + (b[0] + b[2] / 2 - 577) * g.k, by = g.y - (SRY - alt) * g.k;
     var p = { id: n, w: w / 200, h: h / 200, x: (cx - 150) / 200, by: by, sc: 1, rim: 1.1, grain: 0.05, top: 6, draw: function (c) { srhCiz(c, n, px - b[0] * g.k, px - b[1] * g.k, g.k, alt); } };
-    if (n === 'govde') { p.srh = { k: g.k, kol: o.kol || 0, x: px + (SRD[0] - b[0]) * g.k, y: px + (SRD[1] - b[1]) * g.k, salla: o.salla !== 0, tut: o.tut }; p.tap = 'serhan'; }
+    if (n === 'govde') { p.srh = { k: g.k, kol: o.kol || 0, x: px + (SRD[0] - b[0]) * g.k, y: px + (SRD[1] - b[1]) * g.k, salla: o.salla !== 0, tut: o.tut, tekrar: o.tekrar }; p.tap = 'serhan'; }
     for (var q in o) if (q !== 'alt' && q !== 'kol') p[q] = o[q]; return p;
+  }
+  function srhKoy(n, k, x, y) { var b = SRB[n]; return { k: k, x: x - (b[0] + b[2] / 2 - 577) * k, y: y + (SRY - b[1] - b[3]) * k }; } // parçanın orta altı (x, y)
+  function srhAgac(g, o) {
+    var p = srhParca('agac', g, o), b = SRB.agac, ciz = p.draw, R4 = ['#ffd36b', '#ff7a6b', '#8fd3ff', '#9bf08a', '#fff1c9'];
+    p.draw = function (c) { ciz.call(this, c); this._lights = [[832, 106]].concat(SRISIK).map(function (q, i) { return [2 + (q[0] - b[0]) * g.k, 2 + (q[1] - b[1]) * g.k, R4[i % 5]]; }); }; p.tap = 'agac'; return p;
   }
   // Kürelerin içi: küre yarıçapı 42 birim; [ox, oy, k] çizimin yeri. Canlı figür aynı ölçüyle üstüne konur
   function srhYer(cx, k, y) { return [-cx * k, y - SRY * k, k]; }
@@ -3291,12 +3296,14 @@ var CardArt = (function () {
       dio: [bb('lamp', 0.1, 0.86, 0.08, 0.32), bb('lamp', 1.42, 0.86, 0.08, 0.32), gift(0.27, 0.95, 0.12, '#0f2f4a', '#f2c14e', 0.1), gift(1.25, 0.95, 0.12, '#f2c14e', '#0f2f4a', 0.1)]
     },
     {
-      name: 'Yerleşkede Serhan karşılar', en: 'Serhan welcomes you to the campus', cat: 'serhan', br: 1, corporate: 1, night: 1, fisek: 1, ribbon: ['#002d74', '#ffffff'], cv: { bg: ['#3a2f86', '#0c0e34'], pat: 'star', em: 'srhYerleske' }, mood: { snow: 'snow', bok: [0xf2c14e, 0xb9a6ff, 0xffffff] },
-      globe: { d: 0.7, by: 194, s: 0.74, x: 58, kind: 'srha', isikli: 1, ord: 1.3 },
+      name: 'Yerleşkede Serhan karşılar', en: 'Serhan welcomes you to the campus', cat: 'serhan', corporate: 1, night: 1, fisek: 1, ribbon: ['#002d74', '#ffffff'], cv: { bg: ['#3a2f86', '#0c0e34'], pat: 'star', em: 'srhYerleske' }, mood: { snow: 'snow', bok: [0xf2c14e, 0xb9a6ff, 0xffffff] },
       sky: function (c) { gokS(c, [[0, '#141a52'], [0.45, '#4a3f92'], [0.75, '#b06a9a'], [1, '#ffb88c']]); stars(c, 70, 300, 80, 997); hills(c, 300, 200, 150, 8, 998, '#ece6fa', '#b9b2e0'); },
-      pieces: campusPieces('aksam', { by: 154 }).concat([srhParca('govde', { k: 0.128, x: 104, y: 193 }, { d: 0.6, pz: 0.7, lag: 0.24 })]),
+      pieces: campusPieces('aksam', { by: 154, dx: [-9, 2, 0, 0] }).concat([
+        srhAgac(srhKoy('agac', 0.205, 206, 184), { d: 0.46, pz: 0.58, lag: 0.16 }),
+        srhParca('kirmizi', srhKoy('kirmizi', 0.23, 183, 190), { d: 0.52, pz: 0.64, lag: 0.2, tap: 'hediye2' }), srhParca('yesil', srhKoy('yesil', 0.23, 231, 190), { d: 0.54, pz: 0.66, lag: 0.22, tap: 'hediye2' }),
+        srhParca('govde', { k: 0.2, x: 121, y: 193 }, { tekrar: 1, d: 0.62, pz: 0.72, lag: 0.24 })]),
       tap: { 0: 'bina', 1: 'bina', 2: 'bina' },
-      dio: [bb('snowman', 0.17, 0.92, 0.15, 0.27), gift(1.34, 0.95, 0.1, '#0f2f4a', '#f2c14e'), bb('lamp', 1.42, 0.86, 0.08, 0.3)]
+      dio: [bb('lamp', 0.1, 0.86, 0.08, 0.32), gift(0.3, 0.95, 0.12, '#0f2f4a', '#f2c14e', 0.1), gift(1.42, 0.95, 0.12, '#0f2f4a', '#f2c14e', 0.1)]
     },
     { yer: 76, pieces: [] },
   ].forEach(function (f) { FRONTS.push(f); });
@@ -3961,7 +3968,9 @@ var CardArt = (function () {
   EM.srhSunar = function (c) { emSerhan(c); stroke(c, 'M0 -32 L9 -20 L5 -20 L13 -9 L7 -9 L16 4 L-16 4 L-7 -9 L-13 -9 L-5 -20 L-9 -20Z M-3 4 L-3 9 L3 9 L3 4'); star5(c, 0, -34, 4, c.fillStyle); spark(c, 44, -20, 0.44, c.fillStyle); spark(c, -44, -26, 0.36, c.fillStyle); };
   // Kürenin içinde sahne: piyano, papyon, ağaç; çevresi karttan karta değişir
   EM.srhYer = function (c) { c.save(); c.translate(0, -4); emCampus(c, 0.98); c.restore(); emPapyon(c, 0, 38, 0.8); };
-  EM.srhYerleske = function (c) { c.save(); c.translate(0, -10); emCampus(c, 0.8); c.restore(); emPapyon(c, 0, 34, 1); stroke(c, 'M-62 34 L-22 34 M22 34 L62 34'); };
+  EM.srhYerleske = function (c) { c.save(); c.translate(0, -10); emCampus(c, 0.8); c.restore(); emPapyon(c, 0, 34, 1); stroke(c, 'M-62 34 L-22 34 M22 34 L62 34');
+    c.save(); c.translate(82, 34); stroke(c, 'M0 -44 L10 -29 L5.5 -29 L15 -16 L9 -16 L19 -3 L-19 -3 L-9 -16 L-15 -16 L-5.5 -29 L-10 -29Z M-3 -3 L-3 2 L3 2 L3 -3'); star5(c, 0, -47, 5, c.fillStyle); c.restore();
+    c.save(); c.translate(-82, 34); stroke(c, 'M-13 -15 L13 -15 L13 2 L-13 2Z M0 -15 L0 2 M0 -15 Q-13 -27 -9 -16 M0 -15 Q13 -27 9 -16'); c.restore(); };
   FRONTS.forEach(function (f, i) { if (f.cv) CV[i] = f.cv; });
 /*NF-KAPAK-SON*/
   // Kapak: koyu zemin + desen + çift varak çerçeve + amblem + "Mutlu Yıllar" + "2027"
@@ -5405,7 +5414,7 @@ function makePixiCard(PIXI, app, env) {
   function srhKur(f, list, H) {
     list.forEach(function (p) {
       var d = p.pd; if (!d) return;
-      if (d.srh) { var q = d.srh, K = srhKol(p.node, p.node, q.x - p.def.wu / 2, q.y - p.def.hu, q.k, Math.min(0.84, Q.art * q.k * 1.15), Math.max(1.5, 1.1 * Q.art)); K.p = p; K.salla = q.salla; p.srh = K; }
+      if (d.srh) { var q = d.srh, K = srhKol(p.node, p.node, q.x - p.def.wu / 2, q.y - p.def.hu, q.k, Math.min(0.84, Q.art * q.k * 1.15), Math.max(1.5, 1.1 * Q.art)); K.p = p; K.salla = q.salla; K.tekrar = q.tekrar; p.srh = K; }
       if (d._tus) srhTusKur(p, d._tus);
       if (d._kod) srhKodKur(p, d._kod);
     });
@@ -5413,7 +5422,7 @@ function makePixiCard(PIXI, app, env) {
   function srhAdim(dt, t) {
     if (fx.srh) fx.srh.forEach(function (K) {
       if (K.p && K.p.node.destroyed) return; var h, acik = st.target === 1 && st.u >= 1;
-      if (!acik) { K.bek = 0; K.sel = 0; } else if (!K.sel && !reduced) { K.bek = (K.bek || 0) + dt; if (K.bek > 0.5 + K.no * 0.35) { K.sel = 1; if (K.salla) selam(K, 1.7); } }
+      if (!acik) { K.bek = 0; K.sel = 0; } else if (!K.sel && !reduced) { K.bek = (K.bek || 0) + dt; if (K.bek > 0.5 + K.no * 0.35) { K.sel = 1; if (K.salla) selam(K, 1.7); } } else if (K.tekrar && !reduced && K.el <= 0) { K.ara = (K.ara || 0) + dt; if (K.ara > 2.4) { K.ara = 0; selam(K, 1.9); } }
       if (K.el > 0) { K.el -= dt; K.elT += dt; h = -0.94 + Math.sin(K.elT * 10.5) * 0.25; } else h = K.rest + (reduced ? 0 : Math.sin(t * 0.9 + K.ph) * 0.035);
       yay(K, 'a', K, 'v', h, 170, 17, dt); K.kol.rotation = K.a; if (K.rim) K.rim.rotation = K.a;
       if (K.nd) { var e = reduced ? 0 : Math.min(1, K.g.energy); K.nd.rotation = Math.sin(t * 7) * 0.045 * e; K.nd.y = K.y0 - Math.abs(Math.sin(t * 6)) * 1.7 * e; }
@@ -6366,7 +6375,7 @@ var MKS = ['acb', 'imc', 'dgs', 'renewa', 'dbs'], MKG = null, MKO = [], MKQ = ''
 })();
 var KARTLAR = Array.isArray(KA.kartlar) && KA.kartlar.length ? KA.kartlar : null;
 // Ayarda kart listesi yoksa bu modeller sunulmaz; onlarla gönderilmiş kartlar açılmaya devam eder
-function kartVar(i) { return FR[i].yer === undefined && (!KARTLAR || KARTLAR.indexOf(i) >= 0) && (!brNo(i) || (MARKA === true && (!MKG || MKG.indexOf(brNo(i)) >= 0))); }
+function kartVar(i) { return FR[i].yer === undefined && (!KARTLAR || KARTLAR.indexOf(i) >= 0) && (!FR[i].corporate || brNo(i) || (MARKA === true && (!MKG || !MKG.length || MKG.indexOf(1) >= 0))) && (!brNo(i) || (MARKA === true && (!MKG || MKG.indexOf(brNo(i)) >= 0))); }
 if (KA.kartAd) for (var ka in KA.kartAd) if (FR[ka]) { FR[ka].name = KA.kartAd[ka][0]; FR[ka].en = KA.kartAd[ka][1]; }
 var DILEK = []; for (var dw = 0; dw < (KA.dilekSay || 3); dw++) DILEK.push(dw);
 var incoming = readIncoming();
